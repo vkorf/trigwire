@@ -1,0 +1,5057 @@
+{
+ "name": "Goa 145, triplet arrangement",
+ "length": 256,
+ "tempo": 145,
+ "hits": [
+  {
+   "step": 0,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 0,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "step": 0,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 1,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 1,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 2,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 3,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 3,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 4,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 4,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 5,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 5,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 6,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 7,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 7,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 8,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 8,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 9,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 9,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 10,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 11,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 11,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 12,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 12,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 13,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 13,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 14,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 15,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 15,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 16,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 16,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 28
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 17,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 17,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 18,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 19,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 19,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 20,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 20,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 21,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 21,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 22,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 23,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 23,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 24,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 24,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 25,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 25,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 26,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 27,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 27,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 28,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 28,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 29,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 29,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 30,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 31,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 31,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 32,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 32,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 32
+    }
+   ]
+  },
+  {
+   "step": 32,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 33,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 33,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 34,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 35,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 35,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 36,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 36,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 37,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 37,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 38,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 39,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 39,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 40,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 40,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 41,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 41,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 42,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 43,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 43,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 44,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 44,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 45,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 45,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 46,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 47,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 47,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 48,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 48,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "step": 48,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 49,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 49,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 50,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 51,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 51,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 52,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 52,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 53,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 53,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 54,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 55,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 55,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 56,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 56,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 57,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 57,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 58,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 59,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 59,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 60,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 60,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 61,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 61,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 62,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 63,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 63,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 64,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 64,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "step": 64,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 65,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 65,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 66,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 66,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 67,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 67,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 68,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 68,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 69,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 69,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 70,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 70,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 71,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 71,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 72,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 72,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 73,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 73,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 82
+    }
+   ]
+  },
+  {
+   "step": 73,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 74,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 74,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 75,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 75,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 76,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 76,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 77,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 77,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 78,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 78,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 79,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 79,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 79,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 80,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 80,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 78,
+   "length": 0.6
+  },
+  {
+   "step": 80,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 44
+    }
+   ]
+  },
+  {
+   "step": 80,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 81,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 81,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 78,
+   "length": 0.6
+  },
+  {
+   "step": 81,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 82,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 82,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 83,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 78,
+   "length": 0.6
+  },
+  {
+   "step": 83,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 83,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 84,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 84,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 85,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 85,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 86,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 86,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 87,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 87,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 88,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 88,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 89,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 89,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 35
+    }
+   ]
+  },
+  {
+   "step": 89,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 90,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 90,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 91,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 91,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 92,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 92,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 93,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 93,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 94,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 94,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 95,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 95,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 95,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 96,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 96,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 48
+    }
+   ]
+  },
+  {
+   "step": 96,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 97,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 97,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 98,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 98,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 99,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 99,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 100,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 100,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 101,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 101,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 102,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 102,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 103,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 103,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 104,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 104,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 105,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 105,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 48
+    }
+   ]
+  },
+  {
+   "step": 105,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 106,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 106,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 107,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 107,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 108,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 108,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 109,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 109,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 110,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 110,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 111,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 111,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 111,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 112,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 112,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 78,
+   "length": 0.6
+  },
+  {
+   "step": 112,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 52
+    }
+   ]
+  },
+  {
+   "step": 112,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 113,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 113,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 78,
+   "length": 0.6
+  },
+  {
+   "step": 113,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 114,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 114,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 115,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 78,
+   "length": 0.6
+  },
+  {
+   "step": 115,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 115,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 116,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 116,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 117,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 117,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 118,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 118,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 119,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 119,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 120,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 120,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 121,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 121,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 61
+    }
+   ]
+  },
+  {
+   "step": 121,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 122,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 122,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 123,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 123,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 124,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 124,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 125,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 125,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 126,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 126,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 127,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 127,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 127,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 128,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 128,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "step": 128,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 56
+    }
+   ]
+  },
+  {
+   "step": 128,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 129,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 129,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 129,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 129,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 130,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 130,
+   "track": 5,
+   "micro": 0,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 130,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 131,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 131,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 131,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 131,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 132,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 132,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 132,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 133,
+   "track": 5,
+   "micro": -2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 133,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 133,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 133,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 134,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 134,
+   "track": 5,
+   "micro": 0,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 134,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 135,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 135,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 135,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 135,
+   "track": 5,
+   "micro": 2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 136,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 136,
+   "track": 5,
+   "micro": 0,
+   "note": 65,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 136,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 137,
+   "track": 5,
+   "micro": -2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 137,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 137,
+   "track": 5,
+   "micro": 2,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 137,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 74
+    }
+   ]
+  },
+  {
+   "step": 137,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 138,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 138,
+   "track": 5,
+   "micro": 0,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 138,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 139,
+   "track": 5,
+   "micro": -2,
+   "note": 65,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 139,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 139,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 139,
+   "track": 5,
+   "micro": 2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 140,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 140,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 140,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 141,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 141,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 141,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 141,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 142,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 142,
+   "track": 5,
+   "micro": 0,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 142,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 143,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 143,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 143,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 143,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 143,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 144,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 144,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 41
+    }
+   ]
+  },
+  {
+   "step": 144,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 60
+    }
+   ]
+  },
+  {
+   "step": 144,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 145,
+   "track": 5,
+   "micro": -2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 145,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 145,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 145,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 146,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 146,
+   "track": 5,
+   "micro": 0,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 146,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 147,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 147,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 147,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 147,
+   "track": 5,
+   "micro": 2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 148,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 148,
+   "track": 5,
+   "micro": 0,
+   "note": 65,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 148,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 149,
+   "track": 5,
+   "micro": -2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 149,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 149,
+   "track": 5,
+   "micro": 2,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 149,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 150,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 150,
+   "track": 5,
+   "micro": 0,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 150,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 151,
+   "track": 5,
+   "micro": -2,
+   "note": 65,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 151,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 151,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 151,
+   "track": 5,
+   "micro": 2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 152,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 152,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 152,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 153,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 153,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 153,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 153,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 87
+    }
+   ]
+  },
+  {
+   "step": 153,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 154,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 154,
+   "track": 5,
+   "micro": 0,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 154,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 155,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 155,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 155,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 155,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 156,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 156,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 156,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 157,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 157,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 157,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 157,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 158,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 158,
+   "track": 5,
+   "micro": 0,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 158,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 159,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 159,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 159,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 159,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 159,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 160,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 160,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 46
+    }
+   ]
+  },
+  {
+   "step": 160,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 64
+    }
+   ]
+  },
+  {
+   "step": 160,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 161,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 161,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 161,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 161,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 162,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 162,
+   "track": 5,
+   "micro": 0,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 162,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 163,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 163,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 163,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 163,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 164,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 164,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 164,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 165,
+   "track": 5,
+   "micro": -2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 165,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 165,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 165,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 166,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 166,
+   "track": 5,
+   "micro": 0,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 166,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 167,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 167,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 167,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 167,
+   "track": 5,
+   "micro": 2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 168,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 168,
+   "track": 5,
+   "micro": 0,
+   "note": 65,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 168,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 169,
+   "track": 5,
+   "micro": -2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 169,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 169,
+   "track": 5,
+   "micro": 2,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 169,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "step": 169,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 170,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 170,
+   "track": 5,
+   "micro": 0,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 170,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 171,
+   "track": 5,
+   "micro": -2,
+   "note": 65,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 171,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 171,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 171,
+   "track": 5,
+   "micro": 2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 172,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 172,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 172,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 173,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 173,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 173,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 173,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 174,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 174,
+   "track": 5,
+   "micro": 0,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 174,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 175,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 175,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 175,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 175,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 175,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 176,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 176,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 51
+    }
+   ]
+  },
+  {
+   "step": 176,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 68
+    }
+   ]
+  },
+  {
+   "step": 176,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 177,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 177,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 177,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 177,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 178,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 178,
+   "track": 5,
+   "micro": 0,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 178,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 179,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 179,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 179,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 179,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 180,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 180,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 180,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 181,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 181,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 181,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 181,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 182,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 182,
+   "track": 5,
+   "micro": 0,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 182,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 183,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 183,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 183,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 183,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 184,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 184,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 184,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 185,
+   "track": 5,
+   "micro": -2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 185,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 185,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 185,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 53
+    }
+   ]
+  },
+  {
+   "step": 185,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 186,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 186,
+   "track": 5,
+   "micro": 0,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 186,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 187,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 187,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 187,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 187,
+   "track": 5,
+   "micro": 2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 188,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 188,
+   "track": 5,
+   "micro": 0,
+   "note": 65,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 188,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 189,
+   "track": 5,
+   "micro": -2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 189,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 189,
+   "track": 5,
+   "micro": 2,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 189,
+   "track": 10,
+   "micro": 2,
+   "note": 38,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 190,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 190,
+   "track": 5,
+   "micro": 0,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 190,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 191,
+   "track": 5,
+   "micro": -2,
+   "note": 65,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 191,
+   "track": 10,
+   "micro": -2,
+   "note": 38,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 191,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 191,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 191,
+   "track": 5,
+   "micro": 2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 192,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 56
+    }
+   ]
+  },
+  {
+   "step": 192,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 80
+    }
+   ]
+  },
+  {
+   "step": 193,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 195,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 196,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 197,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 199,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 200,
+   "track": 5,
+   "micro": 0,
+   "note": 65,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 201,
+   "track": 5,
+   "micro": 2,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 203,
+   "track": 5,
+   "micro": -2,
+   "note": 65,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 204,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 205,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 207,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 208,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 61
+    }
+   ]
+  },
+  {
+   "step": 208,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 90
+    }
+   ]
+  },
+  {
+   "step": 209,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 211,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 212,
+   "track": 5,
+   "micro": 0,
+   "note": 65,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 213,
+   "track": 5,
+   "micro": 2,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 215,
+   "track": 5,
+   "micro": -2,
+   "note": 65,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 216,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 217,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 219,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 220,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 221,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 223,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 224,
+   "track": 3,
+   "micro": 0,
+   "velocity": 50
+  },
+  {
+   "step": 224,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 224,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 66
+    }
+   ]
+  },
+  {
+   "step": 224,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 60
+    }
+   ]
+  },
+  {
+   "step": 224,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 225,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 225,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 225,
+   "track": 3,
+   "micro": 2,
+   "velocity": 52
+  },
+  {
+   "step": 225,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 225,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 226,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 226,
+   "track": 5,
+   "micro": 0,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 226,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 227,
+   "track": 3,
+   "micro": -2,
+   "velocity": 55
+  },
+  {
+   "step": 227,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 227,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 227,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 227,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 228,
+   "track": 3,
+   "micro": 0,
+   "velocity": 58
+  },
+  {
+   "step": 228,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 228,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 228,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 229,
+   "track": 5,
+   "micro": -2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 229,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 229,
+   "track": 3,
+   "micro": 2,
+   "velocity": 60
+  },
+  {
+   "step": 229,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 229,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 230,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 230,
+   "track": 5,
+   "micro": 0,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 230,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 231,
+   "track": 3,
+   "micro": -2,
+   "velocity": 63
+  },
+  {
+   "step": 231,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 231,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 231,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 231,
+   "track": 5,
+   "micro": 2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 232,
+   "track": 3,
+   "micro": 0,
+   "velocity": 66
+  },
+  {
+   "step": 232,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 232,
+   "track": 5,
+   "micro": 0,
+   "note": 65,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 232,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 233,
+   "track": 5,
+   "micro": -2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 233,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 233,
+   "track": 3,
+   "micro": 2,
+   "velocity": 68
+  },
+  {
+   "step": 233,
+   "track": 5,
+   "micro": 2,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 233,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 32
+    }
+   ]
+  },
+  {
+   "step": 233,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 234,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 234,
+   "track": 5,
+   "micro": 0,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 234,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 235,
+   "track": 3,
+   "micro": -2,
+   "velocity": 71
+  },
+  {
+   "step": 235,
+   "track": 5,
+   "micro": -2,
+   "note": 65,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 235,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 235,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 235,
+   "track": 5,
+   "micro": 2,
+   "note": 72,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 236,
+   "track": 3,
+   "micro": 0,
+   "velocity": 74
+  },
+  {
+   "step": 236,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 236,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 236,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 237,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 237,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 237,
+   "track": 3,
+   "micro": 2,
+   "velocity": 76
+  },
+  {
+   "step": 237,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 237,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 238,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 238,
+   "track": 5,
+   "micro": 0,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 238,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 239,
+   "track": 3,
+   "micro": -2,
+   "velocity": 79
+  },
+  {
+   "step": 239,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 239,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 239,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 239,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 239,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 240,
+   "track": 3,
+   "micro": 0,
+   "velocity": 50
+  },
+  {
+   "step": 240,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 240,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 71
+    }
+   ]
+  },
+  {
+   "step": 240,
+   "track": 8,
+   "micro": 0,
+   "note": 50,
+   "velocity": 50,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "step": 240,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 241,
+   "track": 3,
+   "micro": -2,
+   "velocity": 51
+  },
+  {
+   "step": 241,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 241,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 241,
+   "track": 3,
+   "micro": 2,
+   "velocity": 52
+  },
+  {
+   "step": 241,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 241,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 242,
+   "track": 3,
+   "micro": 0,
+   "velocity": 54
+  },
+  {
+   "step": 242,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 242,
+   "track": 5,
+   "micro": 0,
+   "note": 77,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 242,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 243,
+   "track": 3,
+   "micro": -2,
+   "velocity": 55
+  },
+  {
+   "step": 243,
+   "track": 5,
+   "micro": -2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 243,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 243,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 243,
+   "track": 3,
+   "micro": 2,
+   "velocity": 56
+  },
+  {
+   "step": 243,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 244,
+   "track": 3,
+   "micro": 0,
+   "velocity": 58
+  },
+  {
+   "step": 244,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 244,
+   "track": 5,
+   "micro": 0,
+   "note": 62,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 244,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 245,
+   "track": 3,
+   "micro": -2,
+   "velocity": 59
+  },
+  {
+   "step": 245,
+   "track": 5,
+   "micro": -2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 245,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 245,
+   "track": 3,
+   "micro": 2,
+   "velocity": 60
+  },
+  {
+   "step": 245,
+   "track": 5,
+   "micro": 2,
+   "note": 74,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 245,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 246,
+   "track": 3,
+   "micro": 0,
+   "velocity": 62
+  },
+  {
+   "step": 246,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 246,
+   "track": 5,
+   "micro": 0,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 246,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 247,
+   "track": 3,
+   "micro": -2,
+   "velocity": 63
+  },
+  {
+   "step": 247,
+   "track": 5,
+   "micro": -2,
+   "note": 62,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 247,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 247,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 247,
+   "track": 3,
+   "micro": 2,
+   "velocity": 64
+  },
+  {
+   "step": 247,
+   "track": 5,
+   "micro": 2,
+   "note": 69,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 248,
+   "track": 3,
+   "micro": 0,
+   "velocity": 66
+  },
+  {
+   "step": 248,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 248,
+   "track": 5,
+   "micro": 0,
+   "note": 63,
+   "velocity": 100,
+   "length": 0.5
+  },
+  {
+   "step": 248,
+   "track": 9,
+   "micro": 0,
+   "velocity": 104
+  },
+  {
+   "step": 249,
+   "track": 3,
+   "micro": -2,
+   "velocity": 67
+  },
+  {
+   "step": 249,
+   "track": 5,
+   "micro": -2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 249,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 249,
+   "track": 3,
+   "micro": 2,
+   "velocity": 68
+  },
+  {
+   "step": 249,
+   "track": 5,
+   "micro": 2,
+   "note": 75,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 249,
+   "track": 6,
+   "micro": 2,
+   "velocity": 78,
+   "probability": 0.6,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 45
+    }
+   ]
+  },
+  {
+   "step": 249,
+   "track": 10,
+   "micro": 2,
+   "note": 39,
+   "velocity": 90,
+   "length": 0.9
+  },
+  {
+   "step": 250,
+   "track": 3,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 250,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 250,
+   "track": 5,
+   "micro": 0,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 250,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 251,
+   "track": 3,
+   "micro": -2,
+   "velocity": 71
+  },
+  {
+   "step": 251,
+   "track": 5,
+   "micro": -2,
+   "note": 63,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 251,
+   "track": 10,
+   "micro": -2,
+   "note": 39,
+   "velocity": 80,
+   "length": 0.9
+  },
+  {
+   "step": 251,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 251,
+   "track": 3,
+   "micro": 2,
+   "velocity": 72
+  },
+  {
+   "step": 251,
+   "track": 5,
+   "micro": 2,
+   "note": 70,
+   "velocity": 70,
+   "length": 0.5
+  },
+  {
+   "step": 252,
+   "track": 3,
+   "micro": 0,
+   "velocity": 74
+  },
+  {
+   "step": 252,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 253,
+   "track": 3,
+   "micro": -2,
+   "velocity": 75
+  },
+  {
+   "step": 253,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 253,
+   "track": 3,
+   "micro": 2,
+   "velocity": 76
+  },
+  {
+   "step": 254,
+   "track": 3,
+   "micro": 0,
+   "velocity": 78
+  },
+  {
+   "step": 254,
+   "track": 4,
+   "micro": 0,
+   "velocity": 96,
+   "probability": 1.0
+  },
+  {
+   "step": 254,
+   "track": 12,
+   "micro": 0,
+   "velocity": 70
+  },
+  {
+   "step": 255,
+   "track": 3,
+   "micro": -2,
+   "velocity": 79
+  },
+  {
+   "step": 255,
+   "track": 4,
+   "micro": 0,
+   "velocity": 52,
+   "probability": 0.9
+  },
+  {
+   "step": 255,
+   "track": 3,
+   "micro": 2,
+   "velocity": 70,
+   "probability": 0.7
+  },
+  {
+   "step": 255,
+   "track": 3,
+   "micro": 2,
+   "velocity": 80
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+# Acid variant: SY Raw saw through a closed, resonant LP with a short envelope; Syntakt external input left open.
+machines:
+  1: BD Modern
+  3: PC Carbon
+  4: CY Alloy
+  5: SY Chord
+  6: SY Bits
+  8: SY Swarm
+  9: BD Hard
+  10: SY Raw
+  12: HH Lab
+tracks:
+  1:
+    Tune: 6656
+    Decay: 110
+    Overdrive: 60
+    'Filter: Frequency': 2304
+    'Filter: Resonance': 3000
+    'Amp: Reverb Send': 14000
+    'Track: Level': 78
+  2:
+    'Track: Level': 0
+  3:
+    Tune: 7424
+    Inharmonicity: 100
+    Modulation: 110
+    Decay: 18
+    'Amp: Delay Send': 4500
+    'Amp: Reverb Send': 4000
+    'Track: Level': 70
+    Pitch Sweep: 70
+  4:
+    Tune: 8448
+    Shimmer: 85
+    Radio: 115
+    Decay: 8
+    'Filter: Type': 1
+    'Filter: Frequency': 9500
+    'Amp: Delay Send': 2500
+    'Track: Level': 82
+    Modulation: 90
+    Overdrive: 35
+  5:
+    Tune: 7424
+    Decay: 70
+    'Filter: Frequency': 5200
+    'Filter: Resonance': 5000
+    'Amp: Delay Send': 5000
+    'Amp: Reverb Send': 10000
+    'Track: Level': 66
+    Type: 8
+    Wave Sweep: 70
+    Filter Envelope: 90
+    Overdrive: 40
+  6:
+    Decay: 25
+    Sample Rate Reduction: 80
+    Bit Reduction: 90
+    Overdrive: 30
+    'Amp: Delay Send': 6000
+    'Amp: Reverb Send': 6000
+    'Track: Level': 60
+    Wave: 90
+  8:
+    Tune: 6656
+    Detune: 50
+    Decay: 127
+    Noise Modulation: 80
+    Detune Animation: 90
+    'Filter: Frequency': 4200
+    'Amp: Attack Time': 60
+    'Amp: Reverb Send': 12000
+    'Track: Level': 55
+    Fundamental Sub: 2
+  9:
+    Tune: 7040
+    Sweep Time: 85
+    Decay: 80
+    Hold Time: 45
+    Tick Level: 50
+    Overdrive: 75
+    'Amp: Reverb Send': 3000
+    'Track: Level': 112
+    Snap Amount: 30
+  10:
+    Osc 1 Wave: 4
+    Osc 2 Level: 0
+    Noise Level: 0
+    Overdrive: 72
+    'Filter: Type': 0
+    'Filter: Frequency': 3328
+    'Filter: Resonance': 13312
+    'Filter: Envelope Depth': 12288
+    'Filter: Attack Time': 0
+    'Filter: Decay Time': 38
+    'Filter: Sustain Level': 0
+    'Amp: Attack Time': 0
+    'Amp: Decay Time': 40
+    'Amp: Delay Send': 768
+    'Track: Level': 92
+  12:
+    Decay: 30
+    Osc 1 Frequency: 2560
+    Osc 2 Frequency: 4224
+    Osc 3 Frequency: 6016
+    Osc 4 Frequency: 7808
+    Osc 5 Frequency: 10112
+    Osc 6 Frequency: 12416
+    Overdrive: 30
+    'Track: Level': 58
+fx:
+  'Delay: Time': 24
+  'Delay: Feedback': 3200
+  'Delay: Highpass Filter': 3500
+  'Delay: Lowpass Filter': 7200
+  'Delay: Reverb Send': 0
+  'Reverb: Decay Time': 11500
+  'Reverb: Predelay': 3200
+  'Reverb: Lowpass Filter': 8000
+  'Delay: Mix Volume': 10000
+  'Input: LR': 12800
+  'Input: Delay Send': 1280
+  'Input: Reverb Send': 1920

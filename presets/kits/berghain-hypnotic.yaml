@@ -1,0 +1,98 @@
+# Kit for patterns/berghain-hypnotic-116.json. Raw values (snapshot format); fine parameters are knob x 128.
+# No snare or clap (track 2 is silenced), leaving room for an external drum source. Tracks 7 and 11 stay free.
+machines:
+  1: BD Modern      # rumble layer: kick tail through reverb, low-passed
+  3: PC Carbon      # dubby perc into the delay
+  4: CY Alloy       # offbeat metal hat
+  5: SY Chord       # dub chord stab
+  6: SY Bits        # crushed pings, long delay
+  8: SY Swarm       # drone texture
+  9: BD Hard        # main kick: deep, punchy, long tail
+  10: SY Raw        # offbeat bass
+  12: OH Metallic   # open hat, second half
+tracks:
+  1:
+    Tune: 6656            # -12 semitones
+    Decay: 110
+    Overdrive: 40
+    "Filter: Frequency": 2600
+    "Filter: Resonance": 3000
+    "Amp: Reverb Send": 14000
+    "Track: Level": 78
+  2:
+    "Track: Level": 0
+  3:
+    Tune: 6912
+    Inharmonicity: 40
+    Modulation: 50
+    Decay: 18
+    "Amp: Delay Send": 4500
+    "Amp: Reverb Send": 4000
+    "Track: Level": 70
+  4:
+    Tune: 8448
+    Shimmer: 40
+    Radio: 70
+    Decay: 8
+    "Filter: Type": 1     # HP
+    "Filter: Frequency": 9500
+    "Amp: Delay Send": 2500
+    "Track: Level": 82
+  5:
+    Tune: 7424            # -6 semitones
+    Decay: 70
+    "Filter: Frequency": 5200
+    "Filter: Resonance": 5000
+    "Amp: Delay Send": 5000
+    "Amp: Reverb Send": 10000
+    "Track: Level": 66
+  6:
+    Decay: 25
+    Sample Rate Reduction: 40
+    Bit Reduction: 70
+    Overdrive: 30
+    "Amp: Delay Send": 6000
+    "Amp: Reverb Send": 6000
+    "Track: Level": 60
+  8:
+    Tune: 6656            # -12 semitones
+    Detune: 50
+    Decay: 127
+    Noise Modulation: 45
+    Detune Animation: 40
+    "Filter: Frequency": 4200
+    "Amp: Attack Time": 60
+    "Amp: Reverb Send": 12000
+    "Track: Level": 55
+  9:
+    Tune: 7296            # -7 semitones
+    Sweep Time: 70
+    Decay: 75
+    Hold Time: 45
+    Tick Level: 50
+    Overdrive: 55
+    "Amp: Reverb Send": 3000
+    "Track: Level": 112
+  10:
+    Osc 2 Level: 70
+    Overdrive: 25
+    "Filter: Frequency": 4600
+    "Filter: Resonance": 4500
+    "Filter: Envelope Depth": 9400
+    "Amp: Decay Time": 26
+    "Amp: Delay Send": 0
+    "Track: Level": 88
+  12:
+    Decay: 38
+    "Amp: Delay Send": 1500
+    "Track: Level": 62
+fx:
+  "Delay: Time": 24              # dotted eighth (128th notes)
+  "Delay: Feedback": 3200            # knob 25: a few repeats, no build-up
+  "Delay: Highpass Filter": 3500
+  "Delay: Lowpass Filter": 7200
+  "Delay: Reverb Send": 0
+  "Reverb: Decay Time": 11500
+  "Reverb: Predelay": 3200
+  "Reverb: Lowpass Filter": 8000
+  "Delay: Mix Volume": 10000

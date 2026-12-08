@@ -1,0 +1,805 @@
+{
+ "name": "Berghain hypnotic 116",
+ "length": 64,
+ "tempo": 116,
+ "hits": [
+  {
+   "step": 0,
+   "track": 8,
+   "note": 48,
+   "velocity": 60,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 30
+    }
+   ]
+  },
+  {
+   "step": 0,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 2,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 2,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 2,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 3,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 3,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 6,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 6,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 6,
+   "track": 5,
+   "note": 60,
+   "velocity": 80,
+   "length": 2,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 7,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 7,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 7,
+   "track": 6,
+   "velocity": 70,
+   "probability": 0.7,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 50
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 10,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 10,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 10,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 11,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 11,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 14,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 14,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 14,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 15,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 15,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 15,
+   "track": 6,
+   "velocity": 55,
+   "probability": 0.4
+  },
+  {
+   "step": 16,
+   "track": 8,
+   "note": 48,
+   "velocity": 60,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 38
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 18,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 18,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 18,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 19,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 19,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 20
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 22,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 22,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 22,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 23,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 23,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 23,
+   "track": 6,
+   "velocity": 70,
+   "probability": 0.7,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 62
+    }
+   ]
+  },
+  {
+   "step": 24,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 26,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 26,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 26,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 27,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 27,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 28
+    }
+   ]
+  },
+  {
+   "step": 28,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 30,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 30,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 30,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 31,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 31,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 31,
+   "track": 6,
+   "velocity": 55,
+   "probability": 0.4
+  },
+  {
+   "step": 32,
+   "track": 8,
+   "note": 48,
+   "velocity": 60,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 46
+    }
+   ]
+  },
+  {
+   "step": 32,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 34,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 34,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 34,
+   "track": 10,
+   "note": 46,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 34,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 35,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 35,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "step": 36,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 38,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 38,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 38,
+   "track": 5,
+   "note": 58,
+   "velocity": 80,
+   "length": 2,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 44
+    }
+   ]
+  },
+  {
+   "step": 38,
+   "track": 10,
+   "note": 46,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 38,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 39,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 39,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 39,
+   "track": 6,
+   "velocity": 70,
+   "probability": 0.7,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 74
+    }
+   ]
+  },
+  {
+   "step": 40,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 42,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 42,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 42,
+   "track": 10,
+   "note": 46,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 42,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 43,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 43,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 32
+    }
+   ]
+  },
+  {
+   "step": 44,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 46,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 46,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 46,
+   "track": 10,
+   "note": 46,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 46,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 47,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 47,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 47,
+   "track": 6,
+   "velocity": 55,
+   "probability": 0.4
+  },
+  {
+   "step": 48,
+   "track": 8,
+   "note": 48,
+   "velocity": 60,
+   "length": 16,
+   "locks": [
+    {
+     "name": "Filter: Frequency",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "step": 48,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 50,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 50,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 50,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 50,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 51,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 51,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 28
+    }
+   ]
+  },
+  {
+   "step": 52,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 54,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 54,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 54,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 54,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 55,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 55,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 55,
+   "track": 6,
+   "velocity": 70,
+   "probability": 0.7,
+   "locks": [
+    {
+     "name": "SY Bits: Bit Reduction",
+     "value": 86
+    }
+   ]
+  },
+  {
+   "step": 56,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 58,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 58,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 58,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 58,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 59,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 59,
+   "track": 3,
+   "velocity": 75,
+   "probability": 0.85,
+   "locks": [
+    {
+     "name": "PC Carbon: Decay",
+     "value": 36
+    }
+   ]
+  },
+  {
+   "step": 60,
+   "track": 9,
+   "velocity": 100
+  },
+  {
+   "step": 62,
+   "track": 1,
+   "velocity": 64
+  },
+  {
+   "step": 62,
+   "track": 4,
+   "velocity": 90,
+   "micro": 1
+  },
+  {
+   "step": 62,
+   "track": 10,
+   "note": 48,
+   "velocity": 80,
+   "length": 0.75
+  },
+  {
+   "step": 62,
+   "track": 12,
+   "velocity": 70
+  },
+  {
+   "step": 63,
+   "track": 1,
+   "velocity": 40,
+   "probability": 0.6
+  },
+  {
+   "step": 63,
+   "track": 4,
+   "velocity": 45,
+   "probability": 0.5
+  },
+  {
+   "step": 63,
+   "track": 6,
+   "velocity": 55,
+   "probability": 0.4
+  }
+ ]
+}

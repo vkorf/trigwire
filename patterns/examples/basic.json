@@ -1,0 +1,11 @@
+{
+  "name": "Basic pulse",
+  "length": 16,
+  "hits": [
+    {"step": 0, "track": 1, "velocity": 100, "locks": [{"name": "Track: Level", "value": 92}]},
+    {"step": 4, "track": 1, "velocity": 96},
+    {"step": 8, "track": 1, "velocity": 100},
+    {"step": 12, "track": 1, "velocity": 96},
+    {"step": 4, "track": 5, "velocity": 84, "probability": 0.7, "micro": 1}
+  ]
+}

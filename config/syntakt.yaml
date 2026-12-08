@@ -1,0 +1,26 @@
+# Syntakt device configuration.
+#
+# Every value below is the default. Except for default_velocity, they match a Syntakt with factory MIDI
+# settings (SETTINGS > MIDI CONFIG on the device). Copy this file and change only the keys that differ on
+# your Syntakt: keys you leave out keep these defaults. Unknown keys are rejected.
+
+# Part of the MIDI port name to match, ignoring case. The Syntakt shows up over USB as "Elektron Syntakt".
+# Change it when the Syntakt is reached through a MIDI interface with a different port name.
+port_match: Elektron Syntakt
+
+# MIDI channel of each audio track 1-12 (MIDI CONFIG > CHANNELS). Twelve unique channels, 1-16.
+track_channels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+# MIDI channel of the FX track (MIDI CONFIG > CHANNELS).
+fx_channel: 13
+
+# Auto channel, which plays the active track and carries the fixed track trigger notes (MIDI CONFIG > CHANNELS).
+auto_channel: 14
+
+# Channel that receives Program Change to select patterns (the program change input channel in
+# MIDI CONFIG > CHANNELS).
+# The factory setting is AUTO, which means the auto channel.
+program_change_channel: 14
+
+# Note velocity used when a command gives none, 1-127. A setting of this library, not of the Syntakt.
+default_velocity: 100

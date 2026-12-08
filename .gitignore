@@ -1,0 +1,6 @@
+.ag/
+.claude/
+.env
+__pycache__/
+.venv/
+backups/
