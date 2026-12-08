@@ -50,7 +50,7 @@ request. [docs/HARDWARE-LOG.md](docs/HARDWARE-LOG.md) shows the format.
 | Module                       | Job                                                     |
 |------------------------------|---------------------------------------------------------|
 | `config.py`                  | Device configuration and its YAML loader                |
-| `params.py`                  | Parameter and trigger tables from `data/syntakt/`       |
+| `params.py`                  | Parameter and trigger tables from `src/trigwire/data/syntakt/`       |
 | `messages.py`                | Pure builders for MIDI messages                         |
 | `midi_io.py`                 | The only module that imports `rtmidi` and opens ports   |
 | `device.py`                  | Connection to the Syntakt                               |
@@ -73,10 +73,10 @@ request. [docs/HARDWARE-LOG.md](docs/HARDWARE-LOG.md) shows the format.
 
 ## Parameter data
 
-`data/syntakt/` comes from [pencilresearch/midi](https://github.com/pencilresearch/midi) under CC-BY-SA-4.0.
+`src/trigwire/data/syntakt/` comes from [pencilresearch/midi](https://github.com/pencilresearch/midi) under CC-BY-SA-4.0.
 Fixes to those tables are best sent upstream as well, so every project that uses them benefits.
 
 ## License
 
 By contributing you agree that your code is released under the MIT license of this project ([LICENSE](LICENSE)),
-and changes to `data/syntakt/` under CC-BY-SA-4.0.
+and changes to `src/trigwire/data/syntakt/` under CC-BY-SA-4.0.

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "syntakt"
+DATA_DIR = Path(__file__).resolve().parent / "data" / "syntakt"
 PARAMETER_CSV = DATA_DIR / "syntakt.csv"
 TRIGGER_CSV = DATA_DIR / "syntakt.triggers.csv"
 

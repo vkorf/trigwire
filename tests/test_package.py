@@ -8,7 +8,7 @@ import yaml
 import trigwire
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "syntakt"
+DATA = ROOT / "src" / "trigwire" / "data" / "syntakt"
 PUBLIC_DOCS = [
     "README.md",
     "LICENSE",
@@ -147,3 +147,8 @@ def test_public_file_names_no_external_gear_brand(relative_path: str) -> None:
 @pytest.mark.parametrize("relative_path", PUBLIC_DOCS)
 def test_public_file_has_no_em_dash(relative_path: str) -> None:
     assert EM_DASH not in read(relative_path)
+
+
+def test_parameter_tables_ship_inside_the_package() -> None:
+    package = ROOT / "src" / "trigwire"
+    assert DATA.is_relative_to(package) and (DATA / "syntakt.csv").is_file()

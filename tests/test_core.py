@@ -25,7 +25,7 @@ def test_config_rejects_invalid_values(kwargs):
 
 def test_parameter_csv_fully_loaded_and_machine_aware():
     table = ParameterTable.load()
-    with (ROOT / "data/syntakt/syntakt.csv").open() as f:
+    with (ROOT / "src/trigwire/data/syntakt/syntakt.csv").open() as f:
         count = sum(1 for _ in csv.DictReader(f))
     assert len(table.parameters) == count
     machines = table.machines()

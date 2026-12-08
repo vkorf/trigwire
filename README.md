@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="trigwire: remote control for Elektron instruments" width="100%">
+  <img src="https://raw.githubusercontent.com/vkorf/trigwire/main/assets/banner.png" alt="trigwire: remote control for Elektron instruments" width="100%">
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ It runs on macOS, Linux and Windows. Nothing in it is tied to one studio: the de
 MIDI settings, and a small YAML file overrides them.
 
 <p align="center">
-  <img src="assets/how-it-works.png" alt="An AI assistant, the shell or Python talk to trigwire; trigwire talks USB MIDI to Elektron instruments and OSC to Ableton Live" width="100%">
+  <img src="https://raw.githubusercontent.com/vkorf/trigwire/main/assets/how-it-works.png" alt="An AI assistant, the shell or Python talk to trigwire; trigwire talks USB MIDI to Elektron instruments and OSC to Ableton Live" width="100%">
 </p>
 
 ### Thirty seconds of it
@@ -60,7 +60,7 @@ uv run trigwire live push patterns/goa-145-triplets.json  # same pattern as rout
 - **No direct step editing.** The Syntakt does not accept sequencer step edits over MIDI. To get a pattern into
   the sequencer, arm live recording on the device and play it with `record_pattern`.
 - **No SETTINGS menus.** MIDI channels, port configuration and sync settings are set on the device by hand
-  (see [docs/SETTINGS.md](docs/SETTINGS.md)).
+  (see [docs/SETTINGS.md](https://github.com/vkorf/trigwire/blob/main/docs/SETTINGS.md)).
 - **The state mirror is process local.** `get_state` shows what this process sent or heard. It does not read
   the device's current values, and it starts empty in every new CLI call.
 
@@ -76,14 +76,22 @@ uv run trigwire live push patterns/goa-145-triplets.json  # same pattern as rout
 | Octatrack MKII / Tonverk | Planned |
 
 Each device gets a profile from its public MIDI table and manual, with the same tests. A profile stays marked
-untested until someone with the box runs [docs/VERIFY.md](docs/VERIFY.md). Own one? A hardware log is the most
+untested until someone with the box runs [docs/VERIFY.md](https://github.com/vkorf/trigwire/blob/main/docs/VERIFY.md). Own one? A hardware log is the most
 useful contribution.
 
 ## Install
 
 You need Python 3.12 or newer and a Syntakt connected over USB.
 
-With [uv](https://docs.astral.sh/uv/) (recommended):
+```sh
+pip install trigwire            # or: uv tool install trigwire
+trigwire --help
+```
+
+Run the MCP server without installing anything: `uvx --from trigwire trigwire-mcp`.
+
+The example patterns and kits (`patterns/`, `presets/`) live in the repository. To use them, or to work on
+trigwire itself, clone it:
 
 ```sh
 git clone https://github.com/vkorf/trigwire.git
@@ -92,19 +100,6 @@ uv sync
 uv run trigwire --help
 ```
 
-With pip, in a virtual environment:
-
-```sh
-git clone https://github.com/vkorf/trigwire.git
-cd trigwire
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e .
-trigwire --help
-```
-
-Install from the clone as shown: the parameter tables live in `data/syntakt/` next to the source.
-
 On Linux, `python-rtmidi` uses ALSA; you may need the ALSA development package (for example `libasound2-dev`)
 if no prebuilt wheel fits your system. On Windows, a MIDI port can be open in only one program at a time, so
 close other software that holds the Syntakt ports.
@@ -112,7 +107,7 @@ close other software that holds the Syntakt ports.
 ## Set up the Syntakt
 
 Before the first run, check the MIDI settings on the device: USB MIDI on, CC/NRPN receive (and send, for
-feedback), and the channels for tracks, FX and Auto. The checklist is in [docs/SETTINGS.md](docs/SETTINGS.md).
+feedback), and the channels for tracks, FX and Auto. The checklist is in [docs/SETTINGS.md](https://github.com/vkorf/trigwire/blob/main/docs/SETTINGS.md).
 
 The defaults match the Syntakt factory settings:
 
@@ -125,7 +120,7 @@ The defaults match the Syntakt factory settings:
 | `program_change_channel` | 14                 |
 | `default_velocity`       | 100                |
 
-If your device differs, copy [config/syntakt.yaml](config/syntakt.yaml), edit it, and pass it with
+If your device differs, copy [config/syntakt.yaml](https://github.com/vkorf/trigwire/blob/main/config/syntakt.yaml), edit it, and pass it with
 `--config path/to/syntakt.yaml`. `port_match` is a case-insensitive part of the port name; it must match exactly
 one input and one output port. Run `trigwire list_ports` to see the names your system uses.
 
@@ -158,31 +153,28 @@ ports on the first tool call that needs them. It takes the same `--config` optio
 
 ### Claude Code
 
-From the repository folder:
-
 ```sh
-claude mcp add syntakt -- uv --directory "$PWD" run trigwire-mcp
+claude mcp add trigwire -- uvx --from trigwire trigwire-mcp
 ```
 
 Add `--config /path/to/syntakt.yaml` at the end if you use a config file.
 
 ### Claude Desktop
 
-Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and restart the app. Use the full
-path to your clone:
+Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and restart the app:
 
 ```json
 {
   "mcpServers": {
-    "syntakt": {
-      "command": "uv",
-      "args": ["--directory", "/path/to/trigwire", "run", "trigwire-mcp"]
+    "trigwire": {
+      "command": "uvx",
+      "args": ["--from", "trigwire", "trigwire-mcp"]
     }
   }
 }
 ```
 
-If the app cannot find `uv`, put its full path in `command` (`which uv` on macOS and Linux, `where uv` on
+If the app cannot find `uvx`, put its full path in `command` (`which uvx` on macOS and Linux, `where uvx` on
 Windows).
 
 ### Other MCP clients
@@ -218,8 +210,8 @@ A pattern is a JSON file. A minimal one:
 ```
 
 Hits without a `note` fire the track like a trigger; hits with a `note` play that note on the track channel.
-`locks` set parameters just before the hit. See [patterns/examples/](patterns/examples/) and the other files in
-[patterns/](patterns/).
+`locks` set parameters just before the hit. See [patterns/examples/](https://github.com/vkorf/trigwire/tree/main/patterns/examples/) and the other files in
+[patterns/](https://github.com/vkorf/trigwire/tree/main/patterns/).
 
 ```sh
 uv run trigwire play_pattern patterns/examples/basic.json --bpm 120 --repeats 4
@@ -227,7 +219,7 @@ uv run trigwire record_pattern patterns/examples/basic.json   # arm REC + PLAY o
 ```
 
 A kit is a YAML file with `machines` and `tracks` (raw parameter values per track), the same format that
-`snapshot_save` writes. Examples are in [presets/kits/](presets/kits/).
+`snapshot_save` writes. Examples are in [presets/kits/](https://github.com/vkorf/trigwire/tree/main/presets/kits/).
 
 ```sh
 uv run trigwire snapshot_apply presets/kits/berlin-industrial.yaml
@@ -248,7 +240,7 @@ uv run trigwire live push patterns/examples/basic.json
 ```
 
 Setup (AbletonOSC, the plugin's Configure step, clock and sample rate settings) is in
-[docs/ABLETON.md](docs/ABLETON.md).
+[docs/ABLETON.md](https://github.com/vkorf/trigwire/blob/main/docs/ABLETON.md).
 
 ## Safety
 
@@ -262,19 +254,19 @@ Setup (AbletonOSC, the plugin's Configure step, clock and sample rate settings) 
 
 ## Hardware verification
 
-The tests never touch hardware. To check a real Syntakt end to end, follow [docs/VERIFY.md](docs/VERIFY.md).
-[docs/HARDWARE-LOG.md](docs/HARDWARE-LOG.md) is an example of a filled-in log.
+The tests never touch hardware. To check a real Syntakt end to end, follow [docs/VERIFY.md](https://github.com/vkorf/trigwire/blob/main/docs/VERIFY.md).
+[docs/HARDWARE-LOG.md](https://github.com/vkorf/trigwire/blob/main/docs/HARDWARE-LOG.md) is an example of a filled-in log.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/vkorf/trigwire/blob/main/CONTRIBUTING.md).
 
 ## License
 
-- The code is MIT licensed, see [LICENSE](LICENSE).
-- The Syntakt parameter tables in `data/syntakt/` come from
+- The code is MIT licensed, see [LICENSE](https://github.com/vkorf/trigwire/blob/main/LICENSE).
+- The Syntakt parameter tables in `src/trigwire/data/syntakt/` come from
   [pencilresearch/midi](https://github.com/pencilresearch/midi) and are licensed CC-BY-SA-4.0. See
-  [data/syntakt/SOURCE.md](data/syntakt/SOURCE.md).
+  [src/trigwire/data/syntakt/SOURCE.md](https://github.com/vkorf/trigwire/blob/main/src/trigwire/data/syntakt/SOURCE.md).
 
 trigwire is an independent project, not made or endorsed by Elektron. Elektron, Syntakt, Digitakt, Digitone,
 Analog Rytm, Analog Four, Octatrack and Overbridge are trademarks of Elektron Music Machines.

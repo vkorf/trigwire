@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-08)
+
+- On PyPI: `pip install trigwire`, or `uvx --from trigwire trigwire-mcp` for the MCP server.
+- The parameter tables ship inside the package (`trigwire/data/`), so an install from PyPI works without a clone.
+- README images and links use absolute URLs, so they also show on PyPI; MCP setup uses `uvx`.
+
 ## 0.1.0 (2026-12-08)
 
 First public release. Remote control for Elektron instruments over USB MIDI; the Syntakt (OS 1.42) is supported

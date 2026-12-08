@@ -5,7 +5,7 @@ import pytest
 
 from trigwire.params import Parameter, ParameterTable, TriggerMap
 
-DATA = Path(__file__).resolve().parents[1] / "data" / "syntakt"
+DATA = Path(__file__).resolve().parents[1] / "src" / "trigwire" / "data" / "syntakt"
 SOURCE = (DATA / "SOURCE.md").read_text(encoding="utf-8")
 LICENSE = (DATA / "LICENSE").read_text(encoding="utf-8")
 TABLE = ParameterTable.load()

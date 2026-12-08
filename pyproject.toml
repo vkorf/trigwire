@@ -1,6 +1,6 @@
 [project]
 name = "trigwire"
-version = "0.1.0"
+version = "0.1.1"
 description = "Remote control for Elektron instruments (Syntakt, Digitakt, Digitone and more) over USB MIDI: Python library, CLI and MCP server, plus Ableton Live"
 readme = "README.md"
 license = "MIT"
