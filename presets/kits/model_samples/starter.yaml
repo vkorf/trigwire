@@ -1,0 +1,59 @@
+# Starter kit for Elektron Model:Samples. Raw 7-bit MIDI CC values (0-127, snapshot format).
+# Load your own samples on tracks 1-6 on the device; this preset sets starting mix, filter, send and FX levels.
+# Centered parameters (Pitch, Pan, Cutoff, LFO Speed/Depth, Reverb tone) use 64 as neutral center.
+tracks:
+  1:  # kick
+    "Sample: Pitch": 64
+    "Sample: Decay time": 55
+    "Filter: Cutoff": 80
+    "Filter: Resonance": 15
+    "Amp: Volume + distortion": 100
+    "Track: Pan": 64
+    "Track: Track level": 110
+  2:  # snare or clap
+    "Sample: Pitch": 64
+    "Sample: Decay time": 48
+    "Filter: Cutoff": 90
+    "Amp: Delay send": 20
+    "Amp: Reverb send": 45
+    "Track: Pan": 64
+    "Track: Track level": 95
+  3:  # closed hat
+    "Sample: Pitch": 68
+    "Sample: Decay time": 24
+    "Filter: Cutoff": 105
+    "Sequencer: Swing": 55
+    "Sequencer: Chance": 115
+    "Track: Pan": 54
+    "Track: Track level": 80
+  4:  # open hat or percussion
+    "Sample: Decay time": 60
+    "Playback: Loop": 0
+    "Playback: Reverse": 0
+    "Amp: Delay send": 40
+    "Track: Pan": 74
+    "Track: Track level": 75
+  5:  # bass or synth one-shot
+    "Sample: Pitch": 52
+    "Sample: Sample start": 0
+    "Sample: Sample length": 96
+    "Filter: Cutoff": 52
+    "Filter: Resonance": 38
+    "Amp: Volume + distortion": 90
+    "Track: Pan": 64
+    "Track: Track level": 95
+  6:  # texture or chord stab
+    "Sample: Pitch": 64
+    "Sample: Decay time": 110
+    "Filter: Cutoff": 72
+    "LFO: Speed": 74
+    "LFO: Depth": 80
+    "Amp: Delay send": 55
+    "Amp: Reverb send": 85
+    "Track: Pan": 64
+    "Track: Track level": 70
+fx:
+  "Effects: Delay time": 48
+  "Effects: Delay feedback": 56
+  "Effects: Reverb size": 76
+  "Effects: Reverb tone": 68

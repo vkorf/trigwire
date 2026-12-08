@@ -78,6 +78,29 @@ def test_control_resolves_shared_address_by_track_context():
     assert ctl.state.values[1]["Track: Machine Type"] == 8
 
 
+def test_control_resolves_duplicate_string_name_by_track_context(monkeypatch):
+    ctl, _ = make()
+    from trigwire.params import Parameter
+    track_parameter = Parameter("Track", "Shared Name", "", 40, None, None, 0, 127, None, {})
+    fx_parameter = Parameter("FX: Delay", "Shared Name", "", 41, None, None, 0, 127, None, {})
+    monkeypatch.setattr(ctl.connection.table, "_candidates_by_name", lambda name, machine: [track_parameter, fx_parameter])
+    ctl.set_param("Shared Name", 90, 1)
+    assert ctl.state.values[1]["Shared Name"] == 90
+    assert ctl.connection.output.messages[-1].control == 40
+
+
+def test_control_rejects_ambiguous_string_name_on_track(monkeypatch):
+    ctl, _ = make()
+    from trigwire.params import Parameter
+    candidates = [
+        Parameter("Track", "Duplicate", "", None, None, None, 0, 127, None, {}),
+        Parameter("Track", "Duplicate", "", 1, None, None, 0, 127, None, {}),
+    ]
+    monkeypatch.setattr(ctl.connection.table, "_candidates_by_name", lambda name, machine: candidates)
+    with pytest.raises(KeyError, match="ambiguous on track 1"):
+        ctl.set_param("Duplicate", 90, 1)
+
+
 def test_zero_velocity_is_preserved():
     ctl, backend = make()
     ctl.trigger(1, 0)

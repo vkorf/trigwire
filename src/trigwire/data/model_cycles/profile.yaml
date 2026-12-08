@@ -1,0 +1,51 @@
+# Model:Cycles device profile. docs/DEVICES.md explains every field.
+
+key: model_cycles
+name: Model:Cycles
+# Assumed USB MIDI port name; some operating systems report "Model:Cycles" without the
+# "Elektron " prefix. Check with `trigwire list_ports` and override port_match in a config file if needed.
+port_match: Elektron Model:Cycles
+
+parameter_table: model_cycles.csv
+# No vendored trigger table; trigger and pattern hits without a note are refused.
+
+# Factory MIDI channels (CONFIG > MIDI > IN CHAN).
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  # Assumed FX channel 7 (right after tracks 1-6). Some firmware revisions ship with FX IN set to OFF;
+  # check CONFIG > MIDI > IN CHAN > FX IN on the device or override fx_channel in a config file.
+  - {number: 7, kind: fx, channel: 7}
+fx_channel: 7
+# Assumed factory AUTO IN channel 10 (CONFIG > MIDI > IN CHAN > AUTO IN).
+auto_channel: 10
+# Assumed PCH IN follows AUTO on channel 10 when PCH IN receive is enabled in CONFIG > MIDI > SYNC.
+program_change_channel: 10
+
+# Defined in model_cycles.csv as CC 70 (section Track) without value labels or per-machine sections.
+# Send raw values 0-5 (Kick, Snare, Metal, Perc, Tone, Chord) with set_param.
+machine_parameter: "Machine Selection"
+
+contexts:
+  track_kinds:
+    audio: [Track, Playback, LFO]
+    fx: ["FX Parameters"]
+
+# No overbridge_plugin: Model:Cycles does not support Overbridge.
+# No Elektron RPC: identify falls back to the MIDI Universal Identity request.
+
+on_device_only:
+  - "CONFIG menus, including MIDI port, sync, and channel assignments, are changed on the Model:Cycles only."
+  - "Direct step editing is on-device only; patterns are played over MIDI or recorded live."
+  - "Live recording needs REC + PLAY armed on the Model:Cycles."
+  - "Overbridge is not supported on the Model:Cycles; USB audio and MIDI use class-compliant USB."
+  - "Elektron RPC is not supported on the Model:Cycles; identify falls back to the MIDI Universal Identity request."
+  - "Parameter feedback needs encoder output enabled (ENCS set to I+E and MOUT enabled per track) on the Model:Cycles."
+  - "Backups and SysEx transfers are started on the Model:Cycles or with Elektron Transfer."
+
+hardware_status:
+  status: untested

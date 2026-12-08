@@ -1,0 +1,39 @@
+# Digitone device profile. docs/DEVICES.md explains every field.
+
+key: digitone
+name: Digitone
+port_match: Elektron Digitone
+parameter_table: digitone.csv
+
+# Factory track and dedicated channels, based on the Digitone user manual.
+# Track channels 1-8 and FX channel 9 are assumed factory defaults.
+tracks:
+  - {number: 1, kind: synth, channel: 1}
+  - {number: 2, kind: synth, channel: 2}
+  - {number: 3, kind: synth, channel: 3}
+  - {number: 4, kind: synth, channel: 4}
+  - {number: 5, kind: midi, channel: 5}
+  - {number: 6, kind: midi, channel: 6}
+  - {number: 7, kind: midi, channel: 7}
+  - {number: 8, kind: midi, channel: 8}
+  - {number: 9, kind: fx, channel: 9}
+fx_channel: 9
+auto_channel: 10
+program_change_channel: 10
+
+contexts:
+  track_kinds:
+    synth: [Track parameters, Trig parameters, "FM parameters (syn 1)", "FM parameters (syn 2)", Filter parameters, Amp parameters, LFO parameters, "Misc parameters"]
+    midi: [Track parameters, "MIDI track parameters", "Misc parameters"]
+    fx: ["FX parameters", Delay, Reverb, Master]
+
+overbridge_plugin: Digitone
+
+on_device_only:
+  - "SETTINGS menus, including MIDI CONFIG, are changed on the Digitone only."
+  - "Direct step editing and sound design are on-device only; trigwire can play notes and send table-listed parameters."
+  - "A SysEx dump starts on the Digitone."
+  - "Parameter feedback needs the relevant SEND CC/NRPN options enabled on the Digitone."
+
+hardware_status:
+  status: untested

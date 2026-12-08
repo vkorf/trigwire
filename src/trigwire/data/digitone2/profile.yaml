@@ -1,0 +1,45 @@
+key: digitone2
+name: Digitone II
+port_match: Elektron Digitone II
+parameter_table: digitone2.csv
+
+# Assumed factory assignment: synth tracks 1-12, MIDI tracks 13-15, FX track 16.
+# Factory channel numbers are assumed to follow track numbers; verify in MIDI CONFIG.
+tracks:
+  - {number: 1, kind: synth, channel: 1}
+  - {number: 2, kind: synth, channel: 2}
+  - {number: 3, kind: synth, channel: 3}
+  - {number: 4, kind: synth, channel: 4}
+  - {number: 5, kind: synth, channel: 5}
+  - {number: 6, kind: synth, channel: 6}
+  - {number: 7, kind: synth, channel: 7}
+  - {number: 8, kind: synth, channel: 8}
+  - {number: 9, kind: synth, channel: 9}
+  - {number: 10, kind: synth, channel: 10}
+  - {number: 11, kind: synth, channel: 11}
+  - {number: 12, kind: synth, channel: 12}
+  - {number: 13, kind: midi, channel: 13}
+  - {number: 14, kind: midi, channel: 14}
+  - {number: 15, kind: midi, channel: 15}
+  - {number: 16, kind: fx, channel: 16}
+fx_channel: 16
+machine_parameter: "Machine Type"
+contexts:
+  track_kinds:
+    synth: [Track, Trig, "Synth: Generic", "Filter: Generic", "Filter: Multi-Mode", "Filter: Lowpass 4", "Filter: Legacy LP/HP", "Filter: Comb-", "Filter: Comb+", "Filter: Equalizer", Amp, Mod, Euclidean]
+    midi: [Track, Trig, MIDI]
+    fx: [FX, Mixer]
+  machine_sections:
+    track_kind: synth
+    section: "Synth: {machine}"
+  global: [Misc]
+overbridge_plugin: Digitone II
+on_device_only:
+  - "SETTINGS menus, including MIDI CONFIG, are changed on the Digitone II only."
+  - "Track types and MIDI channel assignments are configured on the Digitone II. This profile assumes the factory assignment documented in the device manual."
+  - "Direct step editing and sequencer settings are on-device only."
+  - "Parameter feedback requires SEND CC/NRPN to be enabled on the Digitone II."
+  - "No trigger note map is published in the supplied table, so trigwire cannot trigger sequencer tracks by drum trigger note."
+  - "Pattern selection by Program Change and auto-channel triggering are not configured because no verified factory channels are available."
+hardware_status:
+  status: untested

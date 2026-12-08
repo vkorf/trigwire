@@ -1,7 +1,7 @@
-"""Validated JSON pattern data for the Syntakt MIDI player.
+"""Validated JSON pattern data for the MIDI player.
 
-Patterns describe MIDI playback only. Step editing and SETTINGS menus are
-available on the Syntakt itself and cannot be controlled here.
+Hit tracks are checked against a device profile (the Syntakt unless another is given). Patterns describe MIDI
+playback only. Step editing and SETTINGS menus are available on the device itself and cannot be controlled here.
 """
 from __future__ import annotations
 
@@ -11,7 +11,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-TRACK_COUNT = 12
+from .devices import DeviceProfile, default_profile
+
 MAX_PATTERN_LENGTH = 256
 MAX_MICRO_TICKS = 5
 HIT_FIELDS = {"step", "track", "note", "velocity", "probability", "micro", "step_length", "length", "locks"}
@@ -36,10 +37,6 @@ def _is_non_empty_text(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def _is_track(value: Any) -> bool:
-    return _is_int(value) and 1 <= value <= TRACK_COUNT
-
-
 def _require_fields(data: Any, allowed: set[str], required: set[str], message: str) -> None:
     if not isinstance(data, dict):
         raise ValueError(message)
@@ -59,20 +56,20 @@ def _optional_positive_float(value: Any, message: str) -> float | None:
     return _positive_float(value, message)
 
 
-def _track_from_key(key: Any) -> int:
+def _track_from_key(key: Any, profile: DeviceProfile) -> int:
     """Read a machines-map key: an int track, or its decimal string as JSON object keys are strings."""
     track = int(key) if isinstance(key, str) and key.isascii() and key.isdigit() else key
-    if not _is_track(track):
-        raise ValueError(f"machines keys must be tracks 1-{TRACK_COUNT}, got {key!r}")
+    if not _is_int(track) or track not in profile.note_tracks:
+        raise ValueError(f"machines keys must be tracks {profile.note_track_range}, got {key!r}")
     return track
 
 
-def _machines_from_data(data: Any) -> dict[int, str]:
+def _machines_from_data(data: Any, profile: DeviceProfile) -> dict[int, str]:
     if not isinstance(data, dict):
         raise ValueError("machines must map tracks to machine names")
     machines: dict[int, str] = {}
     for key, name in data.items():
-        track = _track_from_key(key)
+        track = _track_from_key(key, profile)
         if track in machines:
             raise ValueError(f"machines lists track {track} more than once")
         if not _is_non_empty_text(name):
@@ -123,13 +120,13 @@ class Hit:
             raise ValueError("length and step_length must match")
 
     @classmethod
-    def from_dict(cls, data: Any, length: int) -> "Hit":
+    def from_dict(cls, data: Any, length: int, profile: DeviceProfile | None = None) -> "Hit":
         _require_fields(data, HIT_FIELDS, REQUIRED_HIT_FIELDS,
                         "hit requires step and track and may only use known fields")
         step_length = _hit_step_length(data)
         return cls(
             step=_hit_step(data["step"], length),
-            track=_hit_track(data["track"]),
+            track=_hit_track(data["track"], profile or default_profile()),
             note=_hit_note(data.get("note")),
             velocity=_hit_velocity(data.get("velocity", 100)),
             probability=_hit_probability(data.get("probability", 1.0)),
@@ -146,9 +143,9 @@ def _hit_step(step: Any, length: int) -> int:
     return step
 
 
-def _hit_track(track: Any) -> int:
-    if not _is_track(track):
-        raise ValueError(f"hit track must be 1-{TRACK_COUNT}")
+def _hit_track(track: Any, profile: DeviceProfile) -> int:
+    if not _is_int(track) or track not in profile.note_tracks:
+        raise ValueError(f"hit track must be {profile.note_track_range}")
     return track
 
 
@@ -200,23 +197,25 @@ class Pattern:
     machines: dict[int, str] = field(default_factory=dict, hash=False)
 
     @classmethod
-    def from_dict(cls, data: Any) -> "Pattern":
+    def from_dict(cls, data: Any, profile: DeviceProfile | None = None) -> "Pattern":
+        """A validated pattern whose tracks are tracks of the profile's device (the Syntakt by default)."""
+        profile = profile or default_profile()
         _require_fields(data, PATTERN_FIELDS, REQUIRED_PATTERN_FIELDS,
                         "pattern requires name, length, and hits and may only use known fields")
         length = _pattern_length(data["length"])
         return cls(
             name=_pattern_name(data["name"]),
             length=length,
-            hits=_pattern_hits(data["hits"], length),
+            hits=_pattern_hits(data["hits"], length, profile),
             tempo=_optional_positive_float(data.get("tempo"), "tempo must be positive"),
             step_length=_positive_float(data.get("step_length", 1.0), "step_length must be positive"),
-            machines=_machines_from_data(data.get("machines", {})),
+            machines=_machines_from_data(data.get("machines", {}), profile),
         )
 
     @classmethod
-    def from_json(cls, source: str | bytes | Path) -> "Pattern":
+    def from_json(cls, source: str | bytes | Path, profile: DeviceProfile | None = None) -> "Pattern":
         """Load a pattern from JSON text, UTF-8 bytes, a Path, or a path string."""
-        return cls.from_dict(json.loads(_json_text(source)))
+        return cls.from_dict(json.loads(_json_text(source)), profile)
 
 
 def _pattern_name(name: Any) -> str:
@@ -231,10 +230,10 @@ def _pattern_length(length: Any) -> int:
     return length
 
 
-def _pattern_hits(hits: Any, length: int) -> tuple[Hit, ...]:
+def _pattern_hits(hits: Any, length: int, profile: DeviceProfile) -> tuple[Hit, ...]:
     if not isinstance(hits, list):
         raise ValueError("hits must be a list")
-    return tuple(Hit.from_dict(hit, length) for hit in hits)
+    return tuple(Hit.from_dict(hit, length, profile) for hit in hits)
 
 
 def _json_text(source: str | bytes | Path) -> str:

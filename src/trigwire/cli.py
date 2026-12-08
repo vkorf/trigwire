@@ -1,4 +1,4 @@
-"""Command line interface for controlling and inspecting a Syntakt."""
+"""Command line interface for controlling and inspecting an Elektron device (the Syntakt by default)."""
 from __future__ import annotations
 
 import argparse
@@ -10,9 +10,10 @@ from . import snapshot, sysex
 from .ableton import actions
 from .ableton.osc import LIVE_HOST, LIVE_PORT, REPLY_PORT, UdpLiveOSC
 from .clock import ClockSender
-from .config import DeviceConfig
+from .config import DeviceConfig, read_config_file
 from .control import SyntaktControl
-from .device import SyntaktConnection
+from .device import ElektronConnection
+from .devices import all_profiles
 from .midi_io import MidoBackend
 from .params import ParameterTable
 from .pattern import Pattern
@@ -22,6 +23,8 @@ from .rpc import ElektronRPC, identify
 
 INPUT_COMMANDS = {"listen", "sysex_receive", "identify"}
 PATTERN_COMMANDS = {"play_pattern", "record_pattern"}
+TRACK_HELP = "track number (1-12 on the Syntakt)"
+TRACK_OR_FX_HELP = "track number (1-12, or 13 for FX, on the Syntakt)"
 
 
 def _reads_input(args) -> bool:
@@ -67,7 +70,7 @@ def _add_command(subparsers, name: str, help_text: str) -> argparse.ArgumentPars
 
 def _add_track_switch(subparsers, name: str, help_text: str) -> None:
     command = _add_command(subparsers, name, help_text)
-    command.add_argument("track", type=int, help="track 1-12")
+    command.add_argument("track", type=int, help=TRACK_HELP)
     command.add_argument("value", choices=["on", "off"])
 
 
@@ -88,13 +91,14 @@ def _add_pattern_command(subparsers, name: str, help_text: str) -> None:
 def _add_snapshot_command(subparsers, name: str, help_text: str) -> None:
     command = _add_command(subparsers, name, help_text)
     command.add_argument("path", help="YAML snapshot file")
-    command.add_argument("--track", type=int, help="only this track (1-12, 13 for FX)")
+    command.add_argument("--track", type=int, help=f"only this {TRACK_OR_FX_HELP}")
 
 
 def _add_inspection_commands(subparsers) -> None:
+    _add_command(subparsers, "list_devices", "List the supported Elektron devices and their hardware status")
     _add_command(subparsers, "list_ports", "List available MIDI ports")
-    _add_command(subparsers, "status", "Show configured ports and parameter count")
-    find_params = _add_command(subparsers, "find_params", "Search the Syntakt parameter table")
+    _add_command(subparsers, "status", "Show the device, configured ports and parameter count")
+    find_params = _add_command(subparsers, "find_params", "Search the device's parameter table")
     find_params.add_argument("query", help="Search text")
 
 
@@ -107,7 +111,7 @@ def _add_parameter_commands(subparsers) -> None:
     )
     set_param.add_argument("parameter")
     set_param.add_argument("value")
-    set_param.add_argument("--track", type=int, default=1, help="track 1-12, 13 for FX")
+    set_param.add_argument("--track", type=int, default=1, help=TRACK_OR_FX_HELP)
     set_param.add_argument("--machine")
     set_param.add_argument("--raw", action="store_true", help="value is the raw CC/NRPN value")
     get_state = _add_command(subparsers, "get_state", "Show values known in this process")
@@ -120,10 +124,10 @@ def _add_track_commands(subparsers) -> None:
     _add_track_switch(subparsers, "set_mute", "Set track mute")
     _add_track_switch(subparsers, "set_solo", "Set track solo")
     set_level = _add_command(subparsers, "set_level", "Set track level")
-    set_level.add_argument("track", type=int, help="track 1-12")
+    set_level.add_argument("track", type=int, help=TRACK_HELP)
     set_level.add_argument("value", type=int, help="level 0-127")
     set_machine = _add_command(subparsers, "set_machine", "Set track machine")
-    set_machine.add_argument("track", type=int, help="track 1-12")
+    set_machine.add_argument("track", type=int, help=TRACK_HELP)
     set_machine.add_argument("value", type=str, help="machine name")
 
 
@@ -140,11 +144,11 @@ def _add_transport_commands(subparsers) -> None:
 
 def _add_note_commands(subparsers) -> None:
     trigger = _add_command(subparsers, "trigger", "Trigger a drum track")
-    trigger.add_argument("track", type=int, help="track 1-12")
+    trigger.add_argument("track", type=int, help=TRACK_HELP)
     trigger.add_argument("--velocity", type=int, help="velocity 0-127")
     play_note = _add_command(subparsers, "play_note", "Play a chromatic note")
     play_note.add_argument("note", type=int, help="MIDI note 0-127")
-    play_note.add_argument("--track", type=int, default=1, help="track 1-12")
+    play_note.add_argument("--track", type=int, default=1, help=TRACK_HELP)
     play_note.add_argument("--velocity", type=int, help="velocity 0-127")
     play_note.add_argument("--duration", type=float, default=0.1, help="seconds before note-off")
 
@@ -180,28 +184,29 @@ def _add_live_song_commands(live_commands) -> None:
 
 
 def _add_live_clip_commands(live_commands) -> None:
-    push = _add_command(live_commands, "push", "Write a pattern into new Live MIDI tracks routed to the Syntakt")
+    push = _add_command(live_commands, "push",
+                        "Write a pattern into new Live MIDI tracks routed to the device's Overbridge plugin")
     push.add_argument("path", help="pattern JSON file")
     push.add_argument("--slot", type=int, default=0, help="clip slot (scene) index, from 0")
     push.add_argument("--seed", type=int, help="random seed for hit probability")
     push.add_argument("--no-routing", dest="routing", action="store_false",
                       help="leave the output routing of the new tracks as Live sets it")
-    pull = _add_command(live_commands, "pull", "Read a Live MIDI clip as pattern JSON for one Syntakt track")
+    pull = _add_command(live_commands, "pull", "Read a Live MIDI clip as pattern JSON for one device track")
     _add_live_clip_address(pull)
-    pull.add_argument("syntakt_track", type=int, help="Syntakt track 1-12 for the hits")
+    pull.add_argument("syntakt_track", metavar="device_track", type=int, help=f"device {TRACK_HELP} for the hits")
     pull.add_argument("--output", help="write the pattern JSON to this file")
     _add_live_clip_address(_add_command(live_commands, "fire", "Launch a Live clip"))
     _add_live_clip_address(_add_command(live_commands, "stop-clip", "Stop a Live clip"))
 
 
 def _add_live_overbridge_commands(live_commands) -> None:
-    _add_command(live_commands, "ob-params", "List the Syntakt Overbridge plugin parameters")
-    ob_get = _add_command(live_commands, "ob-get", "Read a Syntakt Overbridge plugin parameter")
+    _add_command(live_commands, "ob-params", "List the device's Overbridge plugin parameters")
+    ob_get = _add_command(live_commands, "ob-get", "Read a parameter of the device's Overbridge plugin")
     ob_get.add_argument("name", help="parameter name, or a unique part of it")
-    ob_set = _add_command(live_commands, "ob-set", "Set a Syntakt Overbridge plugin parameter")
+    ob_set = _add_command(live_commands, "ob-set", "Set a parameter of the device's Overbridge plugin")
     ob_set.add_argument("name", help="parameter name, or a unique part of it")
     ob_set.add_argument("value", type=float, help="value in the plugin parameter's own range")
-    _add_command(live_commands, "stems", "Create one audio track per Syntakt Overbridge output")
+    _add_command(live_commands, "stems", "Create one audio track per Overbridge output of the device")
 
 
 def _add_live_commands(subparsers) -> None:
@@ -217,8 +222,10 @@ def _add_live_commands(subparsers) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="trigwire", description="Control and inspect an Elektron Syntakt over MIDI.")
+    parser = argparse.ArgumentParser(prog="trigwire", description="Control and inspect an Elektron device over MIDI.")
     parser.add_argument("--config", help="YAML device configuration")
+    parser.add_argument("--device", help="device profile key (default: the configuration's device, else syntakt); "
+                                         "see list_devices")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     subparsers = parser.add_subparsers(dest="command", required=True)
     _add_inspection_commands(subparsers)
@@ -235,24 +242,34 @@ def _parser() -> argparse.ArgumentParser:
 # Commands that need no device connection: (args, backend, config) -> result
 
 
+def list_devices() -> list[dict]:
+    return [profile.summary() for profile in all_profiles()]
+
+
+def _list_devices(args, backend, config):
+    return list_devices()
+
+
 def _list_ports(args, backend, config):
     return {"inputs": backend.input_names(), "outputs": backend.output_names()}
 
 
 def _status(args, backend, config):
     return {
+        "profile": config.profile.identity(),
         "port_match": config.port_match,
         "inputs": backend.input_names(),
         "outputs": backend.output_names(),
-        "parameter_count": len(ParameterTable.load().parameters),
+        "parameter_count": len(ParameterTable.load(profile=config.profile).parameters),
     }
 
 
 def _find_params(args, backend, config):
-    return [parameter.__dict__ for parameter in ParameterTable.load().search(args.query)]
+    return [parameter.__dict__ for parameter in ParameterTable.load(profile=config.profile).search(args.query)]
 
 
 OFFLINE_COMMANDS = {
+    "list_devices": _list_devices,
     "list_ports": _list_ports,
     "status": _status,
     "find_params": _find_params,
@@ -331,13 +348,13 @@ def _playback_options(args) -> dict:
 
 
 def _play_pattern(args, connection, control):
-    pattern = Pattern.from_json(Path(args.path))
+    pattern = Pattern.from_json(Path(args.path), connection.profile)
     PatternPlayer(connection).play(pattern, **_playback_options(args))
     return {"ok": True}
 
 
 def _record_pattern(args, connection, control):
-    pattern = Pattern.from_json(Path(args.path))
+    pattern = Pattern.from_json(Path(args.path), connection.profile)
     instructions = PatternPlayer(connection).record_pattern(pattern, **_playback_options(args))
     return {"instructions": instructions}
 
@@ -364,7 +381,8 @@ def _sysex_send(args, connection, control):
 
 
 def _identify(args, connection, control):
-    return identify(ElektronRPC(connection.input, connection.output), connection.output)
+    identity = identify(ElektronRPC(connection.input, connection.output), connection.output)
+    return {**identity, "profile": connection.profile.identity()}
 
 
 def _panic(args, connection, control):
@@ -396,61 +414,61 @@ DEVICE_COMMANDS = {
 }
 
 
-# Ableton Live commands: (args, osc) -> result
+# Ableton Live commands: (args, osc, profile) -> result
 
 
-def _live_status(args, osc):
+def _live_status(args, osc, profile):
     return actions.live_status(osc)
 
 
-def _live_tempo(args, osc):
+def _live_tempo(args, osc, profile):
     return {"tempo": actions.set_live_tempo(osc, args.bpm)}
 
 
-def _live_start(args, osc):
+def _live_start(args, osc, profile):
     return {"transport": actions.live_transport(osc, "start")}
 
 
-def _live_stop(args, osc):
+def _live_stop(args, osc, profile):
     return {"transport": actions.live_transport(osc, "stop")}
 
 
-def _live_push(args, osc):
-    return actions.push_pattern(osc, args.path, slot=args.slot, seed=args.seed, routing=args.routing)
+def _live_push(args, osc, profile):
+    return actions.push_pattern(osc, args.path, slot=args.slot, seed=args.seed, routing=args.routing, profile=profile)
 
 
-def _live_pull(args, osc):
-    pattern = actions.pull_clip(osc, args.track, args.slot, args.syntakt_track)
+def _live_pull(args, osc, profile):
+    pattern = actions.pull_clip(osc, args.track, args.slot, args.syntakt_track, profile)
     if args.output is None:
         return pattern
     Path(args.output).write_text(json.dumps(pattern, indent=2) + "\n", encoding="utf-8")
     return {"saved": args.output}
 
 
-def _live_fire(args, osc):
+def _live_fire(args, osc, profile):
     actions.fire_clip(osc, args.track, args.slot)
     return {"ok": True}
 
 
-def _live_stop_clip(args, osc):
+def _live_stop_clip(args, osc, profile):
     actions.stop_clip(osc, args.track, args.slot)
     return {"ok": True}
 
 
-def _live_ob_params(args, osc):
-    return actions.overbridge_parameters(osc)
+def _live_ob_params(args, osc, profile):
+    return actions.overbridge_parameters(osc, profile)
 
 
-def _live_ob_get(args, osc):
-    return actions.get_overbridge_parameter(osc, args.name)
+def _live_ob_get(args, osc, profile):
+    return actions.get_overbridge_parameter(osc, args.name, profile)
 
 
-def _live_ob_set(args, osc):
-    return actions.set_overbridge_parameter(osc, args.name, args.value)
+def _live_ob_set(args, osc, profile):
+    return actions.set_overbridge_parameter(osc, args.name, args.value, profile)
 
 
-def _live_stems(args, osc):
-    return actions.create_stem_tracks(osc)
+def _live_stems(args, osc, profile):
+    return actions.create_stem_tracks(osc, profile)
 
 
 LIVE_COMMANDS = {
@@ -477,15 +495,17 @@ def _output(value, as_json: bool) -> None:
     print(json.dumps(value, default=str, sort_keys=True, indent=indent))
 
 
-def load_config(path: str | None) -> DeviceConfig:
-    if path:
-        return DeviceConfig.from_yaml(path)
-    return DeviceConfig()
+def load_config(path: str | None, device: str | None = None) -> DeviceConfig:
+    """The configuration file at path (defaults when None), with device, when given, in place of its device."""
+    data = read_config_file(path) if path else {}
+    if device is not None:
+        data = {**data, "device": device}
+    return DeviceConfig.from_dict(data)
 
 
 def _run_device_command(args, backend, config):
     """Open the ports the command needs, run it, and always close them."""
-    connection = SyntaktConnection(backend, config, ParameterTable.load(), open_input=_reads_input(args))
+    connection = ElektronConnection(backend, config, open_input=_reads_input(args))
     try:
         control = SyntaktControl(connection)
         return DEVICE_COMMANDS[args.command](args, connection, control)
@@ -493,12 +513,12 @@ def _run_device_command(args, backend, config):
         connection.close()
 
 
-def _run_live_command(args, live_osc_factory):
+def _run_live_command(args, live_osc_factory, config):
     """Open the UDP connection to Live, run the command, and always close it. No MIDI port opens."""
     osc = live_osc_factory(args.host, args.port, args.reply_port)
     try:
         with actions.explain_when_live_is_silent():
-            return LIVE_COMMANDS[args.live_command](args, osc)
+            return LIVE_COMMANDS[args.live_command](args, osc, config.profile)
     finally:
         osc.close()
 
@@ -510,9 +530,10 @@ def _run_command(args, backend, config):
 
 
 def _run(args, backend, live_osc_factory):
+    config = load_config(args.config, args.device)
     if args.command == "live":
-        return _run_live_command(args, live_osc_factory or UdpLiveOSC)
-    return _run_command(args, backend or MidoBackend(), load_config(args.config))
+        return _run_live_command(args, live_osc_factory or UdpLiveOSC, config)
+    return _run_command(args, backend or MidoBackend(), config)
 
 
 def main(argv: list[str] | None = None, *, backend=None, live_osc_factory=None) -> int:

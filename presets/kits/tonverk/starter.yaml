@@ -1,0 +1,7 @@
+# Tonverk starter kit: audio track filter and amp values only (the partial profile covers audio tracks 1-8).
+tracks:
+  1:
+    "Filter: Parameter A": 80
+    "Filter: Parameter B": 30
+  2:
+    "Filter: Parameter A": 64

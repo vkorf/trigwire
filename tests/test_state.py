@@ -2,6 +2,7 @@ import mido
 import pytest
 
 from trigwire.params import ParameterTable
+from trigwire.params import Parameter
 from trigwire.state import SyntaktState
 
 
@@ -15,6 +16,17 @@ def test_state_decodes_machine_cc_and_nrpn():
         result += state.receive(mido.Message("control_change", channel=12, control=control, value=value), table, tuple(range(1, 13)), 13)
     assert result == [(13, "Delay: Feedback", 300)]
     assert state.get(13)["Delay: Feedback"] == 300
+
+
+def test_state_scopes_duplicate_parameter_names_by_section():
+    state = SyntaktState()
+    table = ParameterTable([
+        Parameter("Filter", "Frequency", "", 1, None, None, 0, 127, 64, {}),
+        Parameter("LFO", "Frequency", "", 2, None, None, 0, 127, 32, {}),
+    ])
+    state.remember(table.parameters[0], 90, 1, table)
+    state.remember(table.parameters[1], 45, 1, table)
+    assert state.values[1] == {"Filter: Frequency": 90, "LFO: Frequency": 45}
 
 
 def test_nrpn_machine_update_and_buffer_restarts():

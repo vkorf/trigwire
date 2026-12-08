@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.2.0 (2026-12-08)
+
+- **Ten more Elektron devices**: Digitakt, Digitakt II, Digitone, Digitone II, Analog Rytm MKII, Analog Four MKII,
+  Model:Cycles, Model:Samples, and partial support for Octatrack MKII (provisional channel map) and Tonverk (audio
+  tracks 1-8). Built from the public MIDI tables of pencilresearch/midi (CC-BY-SA-4.0, vendored with credit) and the
+  manuals, proved by tests without hardware, marked untested on hardware. A page per device in `docs/devices/`.
+- **Device profiles**: each device is a declarative `profile.yaml` next to its tables (tracks and their kinds,
+  factory channels, which table sections reach which tracks, machine sections, Overbridge plugin, on-device limits,
+  hardware status). `docs/DEVICES.md` explains the format and how to add a device.
+- `--device <key>` and the `device` config key; `list_devices` in the CLI and MCP server.
+- A contract test suite runs every rule (every parameter at min and max, channels, triggers, snapshots, patterns)
+  for every profile.
+- Parameters with the same name in different sections resolve by section, so large tables (Tonverk) work.
+- `ElektronConnection` replaces `SyntaktConnection`, which stays as an alias.
+- The Analog Four MKI is not supported: its public table has no sections to route parameters by.
+
+## Unreleased
+
+- **Device profiles**: what trigwire knows about a device (tables, tracks, channels, machine parameter, section
+  contexts, Overbridge plugin, on-device limits, hardware status) lives in
+  `src/trigwire/data/<key>/profile.yaml`. The Syntakt is the first profile and behaves as before. See
+  [docs/DEVICES.md](docs/DEVICES.md).
+- `--device <key>` on `trigwire` and `trigwire-mcp`, and `device` in the configuration file (default `syntakt`).
+- `trigwire list_devices` and the MCP tool `list_devices` show every profile with its hardware status; `status` and
+  `identify` name the device profile.
+- `ElektronConnection` replaces `SyntaktConnection`, which stays as an alias.
+- Contract tests run every profile through the same rules on the fake backend.
+
 ## 0.1.1 (2026-12-08)
 
 - On PyPI: `pip install trigwire`, or `uvx --from trigwire trigwire-mcp` for the MCP server.

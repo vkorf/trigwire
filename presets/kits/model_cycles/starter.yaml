@@ -1,0 +1,89 @@
+# Starter kit for the Elektron Model:Cycles (untested on hardware).
+# All values are raw 7-bit MIDI CC values (0-127) matching model_cycles.csv.
+# Machine Selection (CC 70) uses raw values 0-5 (Kick, Snare, Metal, Perc, Tone, Chord)
+# because model_cycles.csv does not include value labels for machines.
+tracks:
+  1:  # Kick
+    "Machine Selection": 0
+    Punch: 127
+    Color: 32
+    Shape: 48
+    Sweep: 60
+    Contour: 40
+    Pitch: 64
+    "Decay Time": 52
+    "Volume and Distortion": 96
+    "Track Level": 112
+    "Delay Send": 0
+    "Reverb Send": 12
+  2:  # Snare
+    "Machine Selection": 1
+    Punch: 127
+    Color: 72
+    Shape: 64
+    Sweep: 44
+    Contour: 58
+    Pitch: 68
+    "Decay Time": 44
+    "Track Level": 96
+    "Delay Send": 18
+    "Reverb Send": 34
+  3:  # Metal hat
+    "Machine Selection": 2
+    Color: 92
+    Shape: 80
+    Sweep: 36
+    Contour: 70
+    Pitch: 78
+    "Decay Time": 24
+    Pan: 54
+    "Track Level": 84
+    "Delay Send": 24
+    "Reverb Send": 20
+  4:  # Perc
+    "Machine Selection": 3
+    Color: 58
+    Shape: 74
+    Sweep: 52
+    Contour: 62
+    Pitch: 70
+    "Decay Time": 34
+    Pan: 76
+    Chance: 112
+    "Track Level": 86
+    "Delay Send": 48
+    "Reverb Send": 28
+    "LFO: Speed": 80
+    "LFO: Depth": 76
+  5:  # Tone bass
+    "Machine Selection": 4
+    Gate: 127
+    Color: 42
+    Shape: 56
+    Sweep: 28
+    Contour: 46
+    Pitch: 52
+    "Decay Time": 72
+    "Volume and Distortion": 82
+    "Track Level": 98
+    "Delay Send": 32
+    "Reverb Send": 24
+  6:  # Chord stab
+    "Machine Selection": 5
+    Color: 64
+    Shape: 36
+    Sweep: 40
+    Contour: 50
+    Pitch: 64
+    "Decay Time": 84
+    Pan: 64
+    "Track Level": 88
+    "Delay Send": 62
+    "Reverb Send": 74
+    "LFO: Speed": 70
+    "LFO: Depth": 72
+fx:
+  "Delay Time": 48
+  "Delay Feedback": 58
+  "Reverb Size": 82
+  "Reverb Tone": 56

@@ -1,0 +1,52 @@
+# Syntakt device profile. docs/DEVICES.md explains every field.
+
+key: syntakt
+name: Syntakt
+port_match: Elektron Syntakt
+
+parameter_table: syntakt.csv
+trigger_table: syntakt.triggers.csv
+
+# Factory MIDI channels (SETTINGS > MIDI CONFIG > CHANNELS).
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  - {number: 7, kind: audio, channel: 7}
+  - {number: 8, kind: audio, channel: 8}
+  - {number: 9, kind: audio, channel: 9}
+  - {number: 10, kind: audio, channel: 10}
+  - {number: 11, kind: audio, channel: 11}
+  - {number: 12, kind: audio, channel: 12}
+  - {number: 13, kind: fx, channel: 13}
+fx_channel: 13
+auto_channel: 14
+program_change_channel: 14
+
+machine_parameter: "Track: Machine Type"
+
+contexts:
+  track_kinds:
+    audio: [Track, Trig, "Synth: General", Filter, Amp, Euclidean, LFO, Misc, Pattern]
+    fx: ["FX: Delay", "FX: Reverb", "FX: External Mixer", "Analog FX: Synth", "Analog FX: Filter", "Analog FX: Amp"]
+  machine_sections:
+    track_kind: audio
+    section: "Synth: {machine}"
+  # Values for MIDI tracks, which the Syntakt does not have.
+  global: [MIDI]
+
+overbridge_plugin: Syntakt
+
+on_device_only:
+  - "SETTINGS menus, including MIDI CONFIG, are changed on the Syntakt only."
+  - "Direct step editing is on-device only; patterns are played over MIDI or recorded live."
+  - "Live recording needs REC + PLAY armed on the Syntakt."
+  - "A SysEx dump starts on the Syntakt at SETTINGS > SYSEX DUMP."
+  - "Parameter feedback needs SEND CC/NRPN enabled on the Syntakt."
+
+hardware_status:
+  status: tested
+  os_version: "1.42"

@@ -1,0 +1,78 @@
+# Analog Four MKII device profile. docs/DEVICES.md explains every field.
+# Built from the public CC/NRPN table and Elektron Analog Four MKII manual;
+# not yet tested on hardware.
+
+key: analog_four_mk2
+name: Analog Four MKII
+# Assumed USB MIDI port name matching Elektron's naming convention; some OSes
+# or Overbridge setups may expose "Analog Four MKII" without the "Elektron"
+# prefix (override port_match in a user config file if needed).
+port_match: Elektron Analog Four MKII
+
+parameter_table: analog_four_mk2.csv
+# No vendored trigger table exists for the Analog Four MKII, so trigger_table
+# is omitted and drum trigger calls are refused.
+
+# Factory MIDI channels (GLOBAL SETTINGS > MIDI CONFIG > CHANNELS).
+# Track 5 is the FX track (channel 5). Track 6 is the CV track (channel 6);
+# it uses kind "midi" because the profile schema has no dedicated "cv" kind
+# and the CV track accepts MIDI notes on channel 6 to drive external CV gear.
+tracks:
+  - {number: 1, kind: synth, channel: 1}
+  - {number: 2, kind: synth, channel: 2}
+  - {number: 3, kind: synth, channel: 3}
+  - {number: 4, kind: synth, channel: 4}
+  - {number: 5, kind: fx, channel: 5}
+  - {number: 6, kind: midi, channel: 6}
+fx_channel: 5
+# Assumed factory AUTO CHANNEL (9); PERF CHANNEL is factory default 8.
+auto_channel: 9
+# Assumed factory PROG CH IN CH (AUTO), which follows auto_channel (9).
+program_change_channel: 9
+
+# The Analog Four MKII has a fixed dual-oscillator analog voice per synth
+# track rather than selectable machines, so machine_parameter is omitted.
+
+contexts:
+  track_kinds:
+    # Envelopes and LFOs contain both synth (NRPN MSB 1) and CV (NRPN MSB 3)
+    # rows in the vendored CSV, so both synth and midi (CV) kinds list them.
+    synth:
+      - Track
+      - Modulation
+      - "Synth: OSC1"
+      - "Synth: OSC2"
+      - "Synth: OSC"
+      - "Synth: Noise"
+      - Filters
+      - Amp
+      - Envelopes
+      - LFOs
+    fx:
+      - "FX: Extern In"
+      - "FX: Chorus"
+      - "FX: Delay"
+      - "FX: Reverb"
+      - "FX: LFOs"
+    midi:
+      - CVs
+      - Envelopes
+      - LFOs
+  # Performance macros (A-J) listen on the separate PERF CHANNEL (factory
+  # default 8). Because the profile schema has no dedicated performance channel
+  # field, Performance is mapped as global so its parameters can be sent by
+  # full name on any track.
+  global: [Performance]
+
+overbridge_plugin: Analog Four MKII
+
+on_device_only:
+  - "GLOBAL SETTINGS menus, including MIDI CONFIG, are changed on the Analog Four MKII only."
+  - "Direct step editing is on-device only; patterns are played over MIDI or recorded live."
+  - "Live recording needs REC + PLAY armed on the Analog Four MKII."
+  - "A SysEx dump starts on the Analog Four MKII at GLOBAL SETTINGS > SYSEX DUMP."
+  - "Parameter feedback needs ENCODER DEST set to INT+EXT (or CC/NRPN send enabled) on the Analog Four MKII."
+  - "Performance macro assignments and track solo are configured on the Analog Four MKII only."
+
+hardware_status:
+  status: untested

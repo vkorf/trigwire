@@ -8,13 +8,13 @@ from trigwire.mcp_server import create_server
 from tests.fakes import FakeBackend
 
 TOOL_NAMES = [
-    "list_ports", "status", "find_params", "set_param", "get_state", "listen",
+    "list_devices", "list_ports", "status", "find_params", "set_param", "get_state", "listen",
     "set_mute", "set_solo", "set_level", "set_machine", "select_pattern",
     "transport", "set_tempo", "trigger", "play_note", "play_pattern",
     "record_pattern", "snapshot_save", "snapshot_apply", "sysex_receive",
     "sysex_send", "identify", "panic",
 ]
-OFFLINE_TOOLS = {"list_ports", "status", "find_params", "get_state"}
+OFFLINE_TOOLS = {"list_devices", "list_ports", "status", "find_params", "get_state"}
 FRAME = bytes([0xF0, 0x00, 0x20, 0x3C, 1, 0xF7])
 INCOMING_FRAME = bytes([0xF0, 0x00, 0x20, 0x3C, 2, 0xF7])
 
@@ -32,6 +32,7 @@ def files(tmp_path):
 
 def _arguments(files) -> dict[str, dict]:
     return {
+        "list_devices": {},
         "list_ports": {},
         "status": {},
         "find_params": {"query": "Track: Level"},
@@ -74,8 +75,8 @@ def server(backend):
     server._elektron_connection.close()
 
 
-def test_there_are_23_tools():
-    assert len(set(TOOL_NAMES)) == 23
+def test_there_are_24_tools():
+    assert len(set(TOOL_NAMES)) == 24
 
 
 def test_every_tool_has_arguments_for_the_smoke_call(files):

@@ -1,0 +1,43 @@
+# Digitakt II profile built from the vendored public MIDI table.
+key: digitakt2
+name: Digitakt II
+port_match: Elektron Digitakt II
+parameter_table: digitakt2.csv
+
+# Assumed factory assignment: audio tracks 1-8 and MIDI tracks 9-16 use
+# matching MIDI channels. Confirm these values in MIDI CONFIG on the device.
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  - {number: 7, kind: audio, channel: 7}
+  - {number: 8, kind: audio, channel: 8}
+  - {number: 9, kind: midi, channel: 9}
+  - {number: 10, kind: midi, channel: 10}
+  - {number: 11, kind: midi, channel: 11}
+  - {number: 12, kind: midi, channel: 12}
+  - {number: 13, kind: midi, channel: 13}
+  - {number: 14, kind: midi, channel: 14}
+  - {number: 15, kind: midi, channel: 15}
+  - {number: 16, kind: midi, channel: 16}
+
+contexts:
+  track_kinds:
+    audio: [Track, Trig, Amp, Euclidean, Mod, Misc, "Source: Generic", "Source: Grid", "Source: Oneshot", "Source: Repitch", "Source: Slice", "Source: Stretch", "Source: Werp", "Filter: Comb+", "Filter: Comb-", "Filter: Equalizer", "Filter: Generic", "Filter: Legacy LP/HP", "Filter: Lowpass 4", "Filter: Multi-Mode", FX]
+    midi: [Track, Trig, MIDI]
+  global: [Mixer]
+
+overbridge_plugin: Digitakt II
+
+on_device_only:
+  - "SETTINGS menus, including MIDI CONFIG, are changed on the Digitakt II only."
+  - "Direct step editing and sound design are on-device operations."
+  - "Factory MIDI channels are assumed to follow track numbers; check MIDI CONFIG before connecting."
+  - "The public trigger table includes an Active track entry on the Auto channel, but the profile format requires an Auto channel separate from all 16 unique track channels. Trigger map playback is therefore unavailable in this profile."
+  - "Parameter feedback requires the relevant MIDI send settings to be enabled on the Digitakt II."
+
+hardware_status:
+  status: untested

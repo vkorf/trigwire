@@ -1,0 +1,39 @@
+# Starter Digitone kit using raw values from the public MIDI table.
+tracks:
+  1:
+    Algorithm: 64
+    "Ratio C": 48
+    Harmonics: 54
+    Mix: 20
+    "Filter frequency": 80
+    "Env depth": 18
+    "Speed LFO 1": 40
+    "Depth LFO 1": 18
+  2:
+    Algorithm: 76
+    "Ratio A": 62
+    "Filter frequency": 72
+    "A env attack": 4
+    "B env decay": 38
+  3:
+    Algorithm: 42
+    "Ratio A": 64
+    "Filter frequency": 60
+    "A env end": 20
+    "A level": 70
+  4:
+    Algorithm: 88
+    "Ratio B": 35
+    "Filter frequency": 92
+    "A delay": 16
+    "B level": 64
+  5: {}
+  6: {}
+  7: {}
+  8: {}
+fx:
+  Depth: 24
+  Speed: 32
+  "Delay time": 40
+  Pingpong: 36
+  Predelay: 54

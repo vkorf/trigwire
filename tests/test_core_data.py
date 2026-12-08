@@ -116,6 +116,21 @@ def test_load_custom_path(tmp_path):
     assert ParameterTable.load(path).find("Track: Level").cc == 95
 
 
+@pytest.mark.parametrize("section", ["", "   "])
+def test_blank_parameter_sections_use_general(tmp_path, section):
+    path = tmp_path / "blank-section.csv"
+    path.write_text(
+        "section,parameter_name,cc_msb,cc_min_value,cc_max_value\n"
+        f'"{section}",Oscillator Freq,18,0,127\n',
+        encoding="utf-8",
+    )
+
+    parameter = ParameterTable.load(path).find("Oscillator Freq")
+
+    assert parameter.section == "General"
+    assert parameter.query_names() == ("Oscillator Freq", "General: Oscillator Freq", "General: Oscillator Freq")
+
+
 def test_trigger_map_loads_custom_path(tmp_path):
     header = "section,sound_name,sound_description,midi_channel,note_number_min_value,note_number_max_value,note_number_default_value\n"
     path = tmp_path / "triggers.csv"

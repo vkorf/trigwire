@@ -1,0 +1,165 @@
+# Starter kit for the Elektron Analog Four MKII:
+# Track 1: Analog sub-bass (sawtooth + -1 oct sub, resonant lowpass)
+# Track 2: Detuned dual-osc lead (pulse + sawtooth with PWM and LFO movement)
+# Track 3: Warm analog pad (soft attack, chorus and reverb sends)
+# Track 4: Snappy analog percussive pluck (noise + triangle, fast decay)
+# Track 6: CV track defaults (CV A/B routed to CV track, gentle modulation)
+# FX (Track 5): Stereo chorus, rhythmic ping-pong delay, medium reverb
+tracks:
+  1:
+    'OSC1: Pitch': 8192
+    'OSC1: Waveform': 0
+    'OSC1: Sub Oscillator': 1
+    'OSC1: Level': 115
+    'OSC2: Level': 0
+    'Noise: Level': 0
+    'Filter 1: Frequency': 48
+    'Filter 1: Resonance': 36
+    'Filter 1: Overdrive': 76
+    'Filter 1: Envelope Depth': 88
+    'Filter 2: Frequency': 16
+    'Filter 2: Type': 4
+    'Filter Env: Attack': 0
+    'Filter Env: Decay': 34
+    'Filter Env: Sustain': 12
+    'Filter Env: Release': 16
+    'Amp Env: Attack': 0
+    'Amp Env: Decay': 48
+    'Amp Env: Sustain': 90
+    'Amp Env: Release': 12
+    'Amp: Chorus Send': 0
+    'Amp: Delay Send': 12
+    'Amp: Reverb Send': 8
+    'Amp: Pan': 64
+    'Amp: Volume': 108
+    'Track: Level': 104
+  2:
+    'OSC1: Pitch': 8192
+    'OSC1: Waveform': 2
+    'OSC1: Pulsewidth': 64
+    'OSC1: PWM Speed': 28
+    'OSC1: PWM Depth': 36
+    'OSC1: Level': 100
+    'OSC2: Pitch': 8192
+    'OSC2: Detune': 70
+    'OSC2: Waveform': 0
+    'OSC2: Level': 84
+    'OSC: Slide Time': 24
+    'Filter 1: Frequency': 74
+    'Filter 1: Resonance': 44
+    'Filter 1: Overdrive': 72
+    'Filter 1: Envelope Depth': 82
+    'Filter Env: Attack': 0
+    'Filter Env: Decay': 44
+    'Filter Env: Sustain': 32
+    'Filter Env: Release': 20
+    'Amp Env: Attack': 0
+    'Amp Env: Decay': 58
+    'Amp Env: Sustain': 80
+    'Amp Env: Release': 24
+    'LFO1: Speed': 84
+    'LFO1: Multiplier': 4
+    'LFO1: Depth A': 74
+    'Amp: Chorus Send': 32
+    'Amp: Delay Send': 44
+    'Amp: Reverb Send': 28
+    'Amp: Pan': 60
+    'Amp: Volume': 96
+    'Track: Level': 92
+  3:
+    'OSC1: Pitch': 8192
+    'OSC1: Waveform': 0
+    'OSC1: Level': 90
+    'OSC2: Pitch': 8192
+    'OSC2: Detune': 58
+    'OSC2: Waveform': 3
+    'OSC2: Level': 86
+    'Filter 1: Frequency': 82
+    'Filter 1: Resonance': 18
+    'Filter 1: Overdrive': 64
+    'Filter 1: Envelope Depth': 72
+    'Filter Env: Attack': 42
+    'Filter Env: Decay': 76
+    'Filter Env: Sustain': 72
+    'Filter Env: Release': 68
+    'Amp Env: Attack': 48
+    'Amp Env: Decay': 84
+    'Amp Env: Sustain': 96
+    'Amp Env: Release': 72
+    'LFO1: Speed': 72
+    'LFO1: Multiplier': 3
+    'LFO1: Depth A': 70
+    'Amp: Chorus Send': 64
+    'Amp: Delay Send': 36
+    'Amp: Reverb Send': 76
+    'Amp: Pan': 68
+    'Amp: Volume': 92
+    'Track: Level': 84
+  4:
+    'OSC1: Pitch': 8192
+    'OSC1: Waveform': 3
+    'OSC1: Level': 88
+    'OSC2: Level': 0
+    'Noise: S&H': 24
+    'Noise: Color': 78
+    'Noise: Fade': 64
+    'Noise: Level': 56
+    'Filter 1: Frequency': 68
+    'Filter 1: Resonance': 40
+    'Filter 1: Envelope Depth': 96
+    'Filter Env: Attack': 0
+    'Filter Env: Decay': 20
+    'Filter Env: Sustain': 0
+    'Filter Env: Release': 10
+    'Amp Env: Attack': 0
+    'Amp Env: Decay': 26
+    'Amp Env: Sustain': 0
+    'Amp Env: Release': 12
+    'Amp: Chorus Send': 16
+    'Amp: Delay Send': 40
+    'Amp: Reverb Send': 32
+    'Amp: Pan': 64
+    'Amp: Volume': 100
+    'Track: Level': 88
+  6:
+    'CV A: Coarse Tune': 64
+    'CV A: Fine Tune': 64
+    'CV A: Value': 64
+    'CV A: Source': 5
+    'CV B: Coarse Tune': 64
+    'CV B: Fine Tune': 64
+    'CV B: Value': 64
+    'CV B: Source': 5
+    'CV Env1: Attack': 0
+    'CV Env1: Decay': 48
+    'CV Env1: Sustain': 64
+    'CV Env1: Release': 16
+    'CV LFO1: Speed': 96
+    'CV LFO1: Multiplier': 4
+fx:
+  'Chorus: Pre-Delay': 108
+  'Chorus: Speed': 48
+  'Chorus: Depth': 76
+  'Chorus: Width': 112
+  'Chorus: Feedback': 64
+  'Chorus: HP Filter': 16
+  'Chorus: LP Filter': 116
+  'Chorus: Mix Volume': 110
+  'Delay: Time': 24
+  'Delay: PingPong': 1
+  'Delay: Stereo Width': 96
+  'Delay: Feedback': 48
+  'Delay: HP Filter': 28
+  'Delay: LP Filter': 100
+  'Delay: Overdrive': 16
+  'Delay: Reverb Send': 24
+  'Delay: Mix Volume': 56
+  'Reverb: Pre-Delay': 12
+  'Reverb: Decay Time': 54
+  'Reverb: Shelving Freq': 64
+  'Reverb: Shelving Gain': 58
+  'Reverb: HP Filter': 20
+  'Reverb: LP Filter': 108
+  'Reverb: Mix Volume': 68
+  'FX LFO1: Speed': 88
+  'FX LFO1: Multiplier': 4

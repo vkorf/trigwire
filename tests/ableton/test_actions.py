@@ -4,7 +4,6 @@ import pytest
 
 from trigwire.ableton.actions import (
     LIVE_SETUP_HINT,
-    PLUGIN_MISSING_STEP,
     create_stem_tracks,
     explain_when_live_is_silent,
     fire_clip,
@@ -12,6 +11,7 @@ from trigwire.ableton.actions import (
     live_status,
     live_transport,
     overbridge_parameters,
+    plugin_missing_step,
     pull_clip,
     push_pattern,
     set_live_tempo,
@@ -20,6 +20,7 @@ from trigwire.ableton.actions import (
 )
 from trigwire.ableton.osc import LiveNotResponding
 from trigwire.ableton.overbridge import ParameterNameError, SyntaktPluginNotFound
+from trigwire.devices import load_profile
 from trigwire.pattern import Pattern
 from tests.ableton.fake_live import FakeLiveOSC
 
@@ -220,7 +221,7 @@ def test_push_routes_to_a_plugin_track_listed_by_its_plain_name(tmp_path):
 def test_push_without_the_plugin_creates_the_clips_and_asks_to_place_it(tmp_path):
     live = FakeLiveSet({"Drums": ["Drum Rack"]})
     report = push_pattern(live, pattern_file(tmp_path, [{"step": 0, "track": 1}]))
-    assert (len(report["tracks"]), report["manual_steps"]) == (1, [PLUGIN_MISSING_STEP])
+    assert (len(report["tracks"]), report["manual_steps"]) == (1, [plugin_missing_step(load_profile("syntakt"))])
 
 
 def test_push_without_the_plugin_sets_no_routing(tmp_path):

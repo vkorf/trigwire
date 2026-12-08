@@ -1,8 +1,8 @@
 """Validated device configuration loaded from YAML.
 
-The channel defaults are the Syntakt factory MIDI settings (SETTINGS > MIDI CONFIG > CHANNELS);
-config/syntakt.yaml documents each key. A user config file may override any subset of the keys;
-the keys it leaves out keep these defaults.
+`device` picks a device profile (src/trigwire/data/<key>/profile.yaml). The port name and channel defaults come from
+that profile, which holds the device's factory MIDI settings; config/syntakt.yaml documents each key. A user config
+file may override any subset of the keys; the keys it leaves out keep the profile's defaults.
 """
 from dataclasses import dataclass, fields
 from pathlib import Path
@@ -10,10 +10,22 @@ from typing import Any
 
 import yaml
 
-TRACK_COUNT = 12
+from .devices import DEFAULT_DEVICE, DeviceProfile, load_profile
+
 MIDI_CHANNELS = range(1, 17)
 VELOCITIES = range(1, 128)
 SINGLE_CHANNEL_KEYS = ("fx_channel", "auto_channel", "program_change_channel")
+PROFILE_DEFAULT_KEYS = ("port_match", *SINGLE_CHANNEL_KEYS)
+
+
+class _FromProfile:
+    """Default of a key whose value comes from the device profile."""
+
+    def __repr__(self) -> str:
+        return "<from the device profile>"
+
+
+FROM_PROFILE: Any = _FromProfile()
 
 
 def _is_midi_channel(value: object) -> bool:
@@ -22,34 +34,61 @@ def _is_midi_channel(value: object) -> bool:
 
 @dataclass(frozen=True)
 class DeviceConfig:
-    port_match: str = "Elektron Syntakt"
-    track_channels: tuple[int, ...] = tuple(range(1, TRACK_COUNT + 1))
-    fx_channel: int = 13
-    auto_channel: int = 14
-    program_change_channel: int = 14
+    device: str = DEFAULT_DEVICE
+    port_match: str = FROM_PROFILE
+    track_channels: tuple[int, ...] = FROM_PROFILE
+    fx_channel: int = FROM_PROFILE
+    auto_channel: int = FROM_PROFILE
+    program_change_channel: int = FROM_PROFILE
     default_velocity: int = 100
 
     def __post_init__(self) -> None:
+        self._fill_profile_defaults()
         self._check_port_match()
         self._check_track_channels()
         self._check_single_channels()
         self._check_default_velocity()
+
+    @property
+    def profile(self) -> DeviceProfile:
+        return load_profile(self.device)
+
+    def channel_for(self, track: int) -> int:
+        """The MIDI channel of a track: the FX channel for the FX track, else its entry in track_channels."""
+        profile = self.profile
+        profile.require_track(track)
+        if profile.is_fx_track(track):
+            return self.fx_channel
+        numbers = [channel_track.number for channel_track in profile.channel_tracks]
+        return self.track_channels[numbers.index(track)]
+
+    def _fill_profile_defaults(self) -> None:
+        profile = self.profile
+        for key in PROFILE_DEFAULT_KEYS:
+            if getattr(self, key) is FROM_PROFILE:
+                object.__setattr__(self, key, getattr(profile, key))
+        if self.track_channels is FROM_PROFILE:
+            object.__setattr__(self, "track_channels", tuple(track.channel for track in profile.channel_tracks))
 
     def _check_port_match(self) -> None:
         if not isinstance(self.port_match, str) or not self.port_match.strip():
             raise ValueError("port_match must be a non-empty string")
 
     def _check_track_channels(self) -> None:
+        count = len(self.profile.channel_tracks)
         if not isinstance(self.track_channels, tuple):
-            raise ValueError("track_channels must be a list of 12 MIDI channels")
-        if len(self.track_channels) != TRACK_COUNT or len(set(self.track_channels)) != TRACK_COUNT:
-            raise ValueError("track_channels must contain 12 unique MIDI channels")
+            raise ValueError(f"track_channels must be a list of {count} MIDI channels")
+        if len(self.track_channels) != count or len(set(self.track_channels)) != count:
+            raise ValueError(f"track_channels must contain {count} unique MIDI channels")
         if not all(_is_midi_channel(channel) for channel in self.track_channels):
             raise ValueError("track_channels values must be MIDI channels 1-16")
 
     def _check_single_channels(self) -> None:
+        profile = self.profile
         for key in SINGLE_CHANNEL_KEYS:
-            if not _is_midi_channel(getattr(self, key)):
+            value = getattr(self, key)
+            device_lacks_it = value is None and getattr(profile, key) is None
+            if not device_lacks_it and not _is_midi_channel(value):
                 raise ValueError(f"{key} values must be MIDI channels 1-16")
 
     def _check_default_velocity(self) -> None:
@@ -58,11 +97,7 @@ class DeviceConfig:
 
     @classmethod
     def from_yaml(cls, path: str | Path) -> "DeviceConfig":
-        with Path(path).open(encoding="utf-8") as stream:
-            data = yaml.safe_load(stream) or {}
-        if not isinstance(data, dict):
-            raise ValueError("configuration must be a YAML mapping")
-        return cls.from_dict(data)
+        return cls.from_dict(read_config_file(path))
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "DeviceConfig":
@@ -71,6 +106,15 @@ class DeviceConfig:
         if "track_channels" in values:
             values["track_channels"] = _track_channels_tuple(values["track_channels"])
         return cls(**values)
+
+
+def read_config_file(path: str | Path) -> dict[str, Any]:
+    """The keys of a YAML configuration file, unchecked."""
+    with Path(path).open(encoding="utf-8") as stream:
+        data = yaml.safe_load(stream) or {}
+    if not isinstance(data, dict):
+        raise ValueError("configuration must be a YAML mapping")
+    return data
 
 
 def _check_known_keys(data: dict[str, Any]) -> None:
@@ -82,5 +126,5 @@ def _check_known_keys(data: dict[str, Any]) -> None:
 
 def _track_channels_tuple(value: object) -> tuple:
     if not isinstance(value, (list, tuple)):
-        raise ValueError("track_channels must be a list of 12 MIDI channels")
+        raise ValueError("track_channels must be a list of MIDI channels")
     return tuple(value)

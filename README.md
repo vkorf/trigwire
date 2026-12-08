@@ -6,15 +6,15 @@
   <a href="https://trigwire.korf.us"><img alt="site" src="https://img.shields.io/badge/site-trigwire.korf.us-ff641c?style=flat-square&labelColor=050505"></a>
   <img alt="python" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-dbdbda?style=flat-square&labelColor=050505">
   <img alt="MCP" src="https://img.shields.io/badge/MCP-server-ff641c?style=flat-square&labelColor=050505">
-  <img alt="Syntakt OS" src="https://img.shields.io/badge/Syntakt-OS%201.42%20tested-dbdbda?style=flat-square&labelColor=050505">
+  <img alt="devices" src="https://img.shields.io/badge/Elektron%20devices-11-dbdbda?style=flat-square&labelColor=050505">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-dbdbda?style=flat-square&labelColor=050505">
 </p>
 
 <p align="center"><b>Every knob of your Elektron box, from the computer.</b></p>
 
-**trigwire** is open source remote control for Elektron instruments over USB MIDI, three ways in. The Syntakt is
-supported and tested on hardware today; Digitakt, Digitone, Analog Rytm, Analog Four, Octatrack and the rest of
-the family follow, each from its public MIDI table and manual.
+**trigwire** is open source remote control for Elektron instruments over USB MIDI, three ways in: Syntakt,
+Digitakt, Digitakt II, Digitone, Digitone II, Analog Rytm MKII, Analog Four MKII, Model:Cycles, Model:Samples,
+Octatrack MKII and Tonverk (see [Devices](#devices)).
 
 | | |
 |---|---|
@@ -66,22 +66,29 @@ uv run trigwire live push patterns/goa-145-triplets.json  # same pattern as rout
 
 ## Devices
 
-| Device | State |
-|---|---|
-| Syntakt | Supported, tested on hardware (OS 1.42) |
-| Digitakt / Digitakt II | Next |
-| Digitone / Digitone II | Next |
-| Analog Rytm MKII / Analog Four MKII | Planned |
-| Model:Cycles / Model:Samples | Planned |
-| Octatrack MKII / Tonverk | Planned |
+| Device | `--device` | Support |
+|---|---|---|
+| Syntakt | `syntakt` | Full |
+| [Digitakt](https://github.com/vkorf/trigwire/blob/main/docs/devices/digitakt.md) | `digitakt` | Full |
+| [Digitakt II](https://github.com/vkorf/trigwire/blob/main/docs/devices/digitakt2.md) | `digitakt2` | Full |
+| [Digitone](https://github.com/vkorf/trigwire/blob/main/docs/devices/digitone.md) | `digitone` | Full |
+| [Digitone II](https://github.com/vkorf/trigwire/blob/main/docs/devices/digitone2.md) | `digitone2` | Full |
+| [Analog Rytm MKII](https://github.com/vkorf/trigwire/blob/main/docs/devices/analog_rytm_mk2.md) | `analog_rytm_mk2` | Full |
+| [Analog Four MKII](https://github.com/vkorf/trigwire/blob/main/docs/devices/analog_four_mk2.md) | `analog_four_mk2` | Full |
+| [Model:Cycles](https://github.com/vkorf/trigwire/blob/main/docs/devices/model_cycles.md) | `model_cycles` | Full |
+| [Model:Samples](https://github.com/vkorf/trigwire/blob/main/docs/devices/model_samples.md) | `model_samples` | Full |
+| [Octatrack MKII](https://github.com/vkorf/trigwire/blob/main/docs/devices/octatrack.md) | `octatrack` | Partial: all parameters, provisional channel map |
+| [Tonverk](https://github.com/vkorf/trigwire/blob/main/docs/devices/tonverk.md) | `tonverk` | Partial: audio tracks 1-8 |
 
-Each device gets a profile from its public MIDI table and manual, with the same tests. A profile stays marked
-untested until someone with the box runs [docs/VERIFY.md](https://github.com/vkorf/trigwire/blob/main/docs/VERIFY.md). Own one? A hardware log is the most
-useful contribution.
+Pick the device with `--device <key>`, the `device` key in a config file, or the MCP server's config;
+`trigwire list_devices` shows them all. Profiles are built from Elektron's published MIDI tables (via
+pencilresearch/midi) and the manuals, and every one runs the same test suite. Hardware reports are welcome: run
+[docs/VERIFY.md](https://github.com/vkorf/trigwire/blob/main/docs/VERIFY.md) on your box and open an issue. How
+profiles work and how to add a device: [docs/DEVICES.md](https://github.com/vkorf/trigwire/blob/main/docs/DEVICES.md).
 
 ## Install
 
-You need Python 3.12 or newer and a Syntakt connected over USB.
+You need Python 3.12 or newer and an Elektron device connected over USB (the Octatrack through a MIDI interface).
 
 ```sh
 pip install trigwire            # or: uv tool install trigwire
@@ -264,9 +271,9 @@ See [CONTRIBUTING.md](https://github.com/vkorf/trigwire/blob/main/CONTRIBUTING.m
 ## License
 
 - The code is MIT licensed, see [LICENSE](https://github.com/vkorf/trigwire/blob/main/LICENSE).
-- The Syntakt parameter tables in `src/trigwire/data/syntakt/` come from
+- The device parameter tables in `src/trigwire/data/<device>/` come from
   [pencilresearch/midi](https://github.com/pencilresearch/midi) and are licensed CC-BY-SA-4.0. See
-  [src/trigwire/data/syntakt/SOURCE.md](https://github.com/vkorf/trigwire/blob/main/src/trigwire/data/syntakt/SOURCE.md).
+  the `SOURCE.md` next to each table.
 
 trigwire is an independent project, not made or endorsed by Elektron. Elektron, Syntakt, Digitakt, Digitone,
 Analog Rytm, Analog Four, Octatrack and Overbridge are trademarks of Elektron Music Machines.

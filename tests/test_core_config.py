@@ -9,6 +9,8 @@ from trigwire.config import DeviceConfig
 ROOT = Path(__file__).resolve().parents[1]
 SHIPPED_CONFIG = ROOT / "config" / "syntakt.yaml"
 KEYS = [field.name for field in fields(DeviceConfig)]
+# Choosing another device also changes the defaults its profile gives, so it is tested on its own.
+SETTING_KEYS = [key for key in KEYS if key != "device"]
 OVERRIDES = {
     "port_match": "Syntakt USB",
     "track_channels": [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5],
@@ -52,7 +54,7 @@ def test_factory_program_change_channel_is_the_auto_channel():
     assert DeviceConfig().program_change_channel == DeviceConfig().auto_channel
 
 
-@pytest.mark.parametrize("key", KEYS)
+@pytest.mark.parametrize("key", SETTING_KEYS)
 def test_single_key_override_changes_only_that_key(key):
     config = DeviceConfig.from_dict({key: OVERRIDES[key]})
     changed = [name for name in KEYS if getattr(config, name) != getattr(DeviceConfig(), name)]
@@ -131,3 +133,29 @@ def test_invalid_default_velocity_is_rejected(velocity):
 @pytest.mark.parametrize("velocity", [1, 127])
 def test_default_velocity_bounds_are_accepted(velocity):
     assert DeviceConfig(default_velocity=velocity).default_velocity == velocity
+
+
+def test_factory_device_is_the_syntakt():
+    assert DeviceConfig().device == "syntakt"
+
+
+def test_factory_port_match_comes_from_the_profile():
+    assert DeviceConfig().port_match == DeviceConfig().profile.port_match
+
+
+def test_unknown_device_is_rejected():
+    with pytest.raises(ValueError, match="unknown device 'tr-8'"):
+        DeviceConfig(device="tr-8")
+
+
+def test_fx_track_channel_is_the_fx_channel():
+    assert DeviceConfig(fx_channel=16).channel_for(13) == 16
+
+
+def test_track_channel_follows_track_channels():
+    assert DeviceConfig(track_channels=tuple(range(5, 17))).channel_for(2) == 6
+
+
+def test_channel_for_rejects_a_track_the_device_lacks():
+    with pytest.raises(ValueError, match="track must be 1-12 or 13 for FX"):
+        DeviceConfig().channel_for(14)

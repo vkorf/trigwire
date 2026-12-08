@@ -45,7 +45,7 @@ def test_multiframe_sysex_receive_writes_unique_files(capsys, tmp_path, monkeypa
 
 
 def test_all_feature8_subcommand_names_and_script_entries():
-    names = ["list_ports", "status", "find_params", "set_param", "get_state", "listen", "set_mute", "set_solo", "set_level", "set_machine", "select_pattern", "transport", "set_tempo", "trigger", "play_note", "play_pattern", "record_pattern", "snapshot_save", "snapshot_apply", "sysex_receive", "sysex_send", "identify", "panic", "live"]
+    names = ["list_devices", "list_ports", "status", "find_params", "set_param", "get_state", "listen", "set_mute", "set_solo", "set_level", "set_machine", "select_pattern", "transport", "set_tempo", "trigger", "play_note", "play_pattern", "record_pattern", "snapshot_save", "snapshot_apply", "sysex_receive", "sysex_send", "identify", "panic", "live"]
     assert _parser()._subparsers._group_actions[0].choices.keys() == dict.fromkeys(names).keys()
     with PYPROJECT.open("rb") as stream:
         scripts = tomllib.load(stream)["project"]["scripts"]

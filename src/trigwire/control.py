@@ -1,22 +1,18 @@
-"""High-level Syntakt controls built on the validated core connection."""
+"""High-level controls for an Elektron device, built on the validated core connection."""
 from __future__ import annotations
 
 import math
 import time
 
 from . import messages
-from .device import SyntaktConnection
+from .device import ElektronConnection
+from .devices import DeviceProfile
 from .params import Parameter, TriggerMap
-from .state import FX_TRACK, SyntaktState, is_fx_parameter, require_track, scope_to_track
+from .state import SyntaktState, scope_to_track
 
 BANKS = "ABCDEFGH"
 PATTERNS_PER_BANK = 16
 LISTEN_POLL_SECONDS = 0.005
-
-
-def _require_audio_track(track) -> None:
-    if type(track) is not int or not 1 <= track <= 12:
-        raise ValueError("track must be 1-12")
 
 
 def _require_duration(duration) -> None:
@@ -32,11 +28,10 @@ def _is_nrpn_address(address) -> bool:
     return isinstance(address, (tuple, list)) and len(address) == 2 and all(type(byte) is int for byte in address)
 
 
-def _require_on_track(parameter: Parameter, track: int) -> None:
-    if track == FX_TRACK and not is_fx_parameter(parameter):
-        raise KeyError(f"parameter not available on FX track: {parameter.name}")
-    if track != FX_TRACK and is_fx_parameter(parameter):
-        raise KeyError(f"parameter not available on track {track}: {parameter.name}")
+def _require_on_track(parameter: Parameter, track: int, profile: DeviceProfile) -> None:
+    if not profile.accepts_on_track(track, parameter.section):
+        place = "FX track" if profile.is_fx_track(track) else f"track {track}"
+        raise KeyError(f"parameter not available on {place}: {parameter.name}")
 
 
 def _labelled_value(parameter: Parameter, label: str) -> int:
@@ -57,20 +52,24 @@ def _raw_value(parameter: Parameter, value: int | float | str, raw: bool) -> int
 class SyntaktControl:
     """Control parameters, tracks, patterns, transport, and MIDI notes."""
 
-    def __init__(self, connection: SyntaktConnection, state: SyntaktState | None = None):
+    def __init__(self, connection: ElektronConnection, state: SyntaktState | None = None):
         self.connection = connection
-        self.state = state or SyntaktState()
-        self.triggers = TriggerMap.load()
+        self.state = state or SyntaktState(profile=connection.profile)
+        self.triggers = TriggerMap.load(profile=connection.profile)
+
+    @property
+    def profile(self) -> DeviceProfile:
+        return self.connection.profile
 
     def set_param(self, parameter, value: int | float | str, track: int = 1, *, machine: str | None = None, raw: bool = True) -> None:
         """Set a parameter. With raw=False a number is on the 0-127 knob scale (see Parameter.raw_from_midi_scale)."""
-        require_track(track)
-        if machine is None and track != FX_TRACK:
+        self.profile.require_track(track)
+        if machine is None and self.profile.plays_machines(track):
             machine = self.state.machines.get(track)
         resolved = self._resolve(parameter, track, machine)
         raw_value = _raw_value(resolved, value, raw)
         self.connection.send_parameter(resolved, raw_value, track, machine=machine)
-        self.state.remember(resolved, raw_value, track)
+        self.state.remember(resolved, raw_value, track, self.connection.table)
 
     def set_mute(self, track: int, muted: bool = True):
         self.set_param("Track: Mute", int(muted), track)
@@ -82,7 +81,9 @@ class SyntaktControl:
         self.set_param("Track: Level", level, track)
 
     def set_machine(self, track: int, machine: str):
-        self.set_param("Track: Machine Type", machine, track)
+        if self.profile.machine_parameter is None:
+            raise ValueError(f"the {self.profile.name} has no machine parameter")
+        self.set_param(self.profile.machine_parameter, machine, track)
 
     def select_pattern(self, pattern: int, bank: str = "A") -> None:
         if not isinstance(bank, str) or len(bank) != 1 or bank.upper() not in BANKS:
@@ -97,15 +98,15 @@ class SyntaktControl:
         self.connection.send(messages.transport(action))
 
     def trigger(self, track: int, velocity: int | None = None) -> None:
-        _require_audio_track(track)
+        self.profile.require_note_track(track)
         note = self.triggers.find(f"Track {track}").note_min
         self.connection.send(messages.note_on(self.connection.config.auto_channel, note, self._velocity(velocity)))
 
     def play_note(self, note: int, track: int = 1, velocity: int | None = None, duration: float = 0.1) -> None:
         """Play a note on a track's channel; a zero duration leaves the note held."""
-        _require_audio_track(track)
+        self.profile.require_note_track(track)
         _require_duration(duration)
-        channel = self.connection.config.track_channels[track - 1]
+        channel = self.connection.config.channel_for(track)
         self.connection.send(messages.note_on(channel, note, self._velocity(velocity)))
         if duration == 0:
             return
@@ -139,14 +140,21 @@ class SyntaktControl:
         if isinstance(parameter, Parameter):
             resolved = parameter
         elif isinstance(parameter, str):
-            resolved = self.connection.table.resolve(parameter, machine=machine)
+            candidates = self.connection.table._candidates_by_name(parameter, machine)
+            scoped = scope_to_track(candidates, track, machine, self.profile)
+            if not scoped:
+                resolved = self.connection.table.resolve(parameter, machine=machine)
+            elif len(scoped) != 1:
+                raise KeyError(f"parameter not found or ambiguous on track {track}: {parameter}")
+            else:
+                resolved = scoped[0]
         else:
             resolved = self._resolve_address(parameter, track, machine)
-        _require_on_track(resolved, track)
+        _require_on_track(resolved, track, self.profile)
         return resolved
 
     def _resolve_address(self, address, track: int, machine: str | None) -> Parameter:
-        scoped = scope_to_track(self._parameters_at(address), track, machine)
+        scoped = scope_to_track(self._parameters_at(address), track, machine, self.profile)
         if len(scoped) != 1:
             raise KeyError(f"parameter not found or ambiguous: {address}")
         return scoped[0]
@@ -167,7 +175,7 @@ class SyntaktControl:
     def _panic_channels(self) -> list[int]:
         config = self.connection.config
         all_channels = (*config.track_channels, config.fx_channel, config.auto_channel)
-        return list(dict.fromkeys(all_channels))
+        return [channel for channel in dict.fromkeys(all_channels) if channel is not None]
 
     def _receive_pending(self) -> list[dict]:
         config = self.connection.config

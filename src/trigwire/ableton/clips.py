@@ -1,6 +1,6 @@
-"""Convert Syntakt patterns to Ableton Live MIDI clips and back, through AbletonOSC.
+"""Convert patterns to Ableton Live MIDI clips and back, through AbletonOSC.
 
-Time in a clip is counted in beats. A Syntakt step is a sixteenth note (a quarter of a beat), and a micro timing
+Time in a clip is counted in beats. A sequencer step is a sixteenth note (a quarter of a beat), and a micro timing
 offset is counted in MIDI clock ticks (24 per beat, so 6 per step).
 """
 from __future__ import annotations
@@ -11,13 +11,12 @@ import random
 from typing import Sequence
 
 from trigwire.ableton.osc import LiveOSC
+from trigwire.devices import DeviceProfile, default_profile
 from trigwire.pattern import Hit, Pattern
 
 STEPS_PER_BEAT = 4
 TICKS_PER_BEAT = 24
 TICKS_PER_STEP = TICKS_PER_BEAT // STEPS_PER_BEAT
-FIRST_TRACK = 1
-LAST_TRACK = 12
 NOTE_FIELDS = 5
 REPLY_HEADER_FIELDS = 2
 
@@ -49,7 +48,7 @@ def pattern_length_beats(pattern: Pattern) -> float:
 
 
 def pattern_to_clips(pattern: Pattern, *, seed: int | None = None, default_note: int = 60) -> dict[int, list[ClipNote]]:
-    """Notes per Syntakt track (1-12) for the hits that pass their probability roll."""
+    """Notes per device track for the hits that pass their probability roll."""
     clips: dict[int, list[ClipNote]] = {}
     for hit in _hits_that_play(pattern, random.Random(seed)):
         clips.setdefault(hit.track, []).append(_hit_to_note(hit, pattern.step_length, default_note))
@@ -80,10 +79,10 @@ def read_clip(osc: LiveOSC, track_index: int, slot: int) -> list[ClipNote]:
     return _parse_notes(reply[REPLY_HEADER_FIELDS:])
 
 
-def clip_to_hits(notes: Sequence[ClipNote], track: int, *, length: int | None = None) -> list[Hit]:
-    """Hits on one Syntakt track, each note snapped to its nearest step plus a micro timing offset. Muted notes are skipped."""
-    if type(track) is not int or not FIRST_TRACK <= track <= LAST_TRACK:
-        raise ValueError(f"track must be {FIRST_TRACK}-{LAST_TRACK}")
+def clip_to_hits(notes: Sequence[ClipNote], track: int, *, length: int | None = None,
+                 profile: DeviceProfile | None = None) -> list[Hit]:
+    """Hits on one device track, each note snapped to its nearest step plus a micro timing offset. Muted notes are skipped."""
+    (profile or default_profile()).require_note_track(track)
     if length is not None and (type(length) is not int or length < 1):
         raise ValueError("length must be 1 or more steps")
     hits = [_note_to_hit(note, track) for note in notes if not note.mute]

@@ -1,0 +1,72 @@
+# Analog Rytm MKII device profile. docs/DEVICES.md explains every field.
+
+key: analog_rytm_mk2
+name: Analog Rytm MKII
+# Assumed default USB MIDI port substring matching macOS, Linux (ALSA), and Windows names.
+port_match: Elektron Analog Rytm MKII
+
+parameter_table: analog_rytm_mk2.csv
+trigger_table: analog_rytm_mk2.triggers.csv
+
+# Factory MIDI channels (GLOBAL > MIDI CONFIG > CHANNELS).
+# Tracks 1-12 correspond to BD, SD, RS, CP, BT, LT, MT, HT, CH, OH, CY, CB.
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  - {number: 7, kind: audio, channel: 7}
+  - {number: 8, kind: audio, channel: 8}
+  - {number: 9, kind: audio, channel: 9}
+  - {number: 10, kind: audio, channel: 10}
+  - {number: 11, kind: audio, channel: 11}
+  - {number: 12, kind: audio, channel: 12}
+  - {number: 13, kind: fx, channel: 13}
+fx_channel: 13
+auto_channel: 14
+# Assumed default: PROG CH IN CH defaults to AUTO (channel 14) on the Analog Rytm MKII.
+program_change_channel: 14
+
+machine_parameter: "Kit: Track Machine Type"
+
+contexts:
+  track_kinds:
+    # Performance macros default to PERF CH = AUTO (14) on-device; mapped here to audio tracks
+    # because Profiles do not yet have a dedicated performance channel.
+    # Synth: BD Hard and Synth: RS Classic are listed here because the vendored CSV omits BD Hard
+    # and duplicates RS Hard (for RS Classic) in Kit: Track Machine Type value labels.
+    audio:
+      - Kit
+      - Trig
+      - "Synth: General"
+      - "Synth: BD Hard"
+      - "Synth: RS Classic"
+      - Sample
+      - Filter
+      - Amp
+      - Euclidean
+      - LFO
+      - Performance
+    fx:
+      - "FX: Delay"
+      - "FX: Reverb"
+      - "FX: Distortion"
+      - "FX: Compressor"
+  machine_sections:
+    track_kind: audio
+    section: "Synth: {machine}"
+
+overbridge_plugin: Analog Rytm MKII
+
+on_device_only:
+  - "GLOBAL menus, including MIDI CONFIG, are changed on the Analog Rytm MKII only."
+  - "Direct step editing is on-device only; patterns are played over MIDI or recorded live."
+  - "Live recording needs REC + PLAY armed on the Analog Rytm MKII."
+  - "A SysEx dump starts on the Analog Rytm MKII at GLOBAL > SYSEX DUMP."
+  - "Parameter feedback needs PARAM OUTPUT set to CC or NRPN under GLOBAL > MIDI CONFIG > PORT CONFIG."
+  - "Voice choke pairs, kit saving, and sample loading are managed on the Analog Rytm MKII."
+
+hardware_status:
+  status: untested

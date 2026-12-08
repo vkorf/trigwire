@@ -1,0 +1,10 @@
+# Basic Digitakt sound settings using names from the public MIDI table.
+tracks:
+  1:
+    "Source tune": 64
+    "Source sample level": 100
+    "Filter frequency": 100
+    "Amp volume": 100
+    "Track level": 100
+  2:
+    "Track level": 0

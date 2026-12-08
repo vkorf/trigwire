@@ -1,44 +1,61 @@
+import socket
+import threading
+
 import pytest
 from pythonosc.dispatcher import Dispatcher
 from pythonosc.osc_server import ThreadingOSCUDPServer
 from pythonosc.udp_client import SimpleUDPClient
-import threading
 
-from trigwire.ableton.osc import LiveNotResponding, UdpLiveOSC
 from tests.ableton.fake_live import FakeLiveOSC
-
-LIVE_PORT = 21000
-REPLY_PORT = 21001
+from trigwire.ableton.osc import LiveNotResponding, UdpLiveOSC
 
 
 @pytest.fixture
 def fake_live_server():
     """A local UDP server that answers /live/song/get/tempo like AbletonOSC does."""
-    reply = SimpleUDPClient("127.0.0.1", REPLY_PORT)
+    reply: SimpleUDPClient | None = None
+
+    def set_reply_port(port: int) -> None:
+        nonlocal reply
+        reply = SimpleUDPClient("127.0.0.1", port)
+
+    def handle_tempo(address, *args):
+        assert reply is not None
+        reply.send_message(address, [120.0])
+
     dispatcher = Dispatcher()
-    dispatcher.map("/live/song/get/tempo", lambda address, *args: reply.send_message(address, [120.0]))
-    server = ThreadingOSCUDPServer(("127.0.0.1", LIVE_PORT), dispatcher)
+    dispatcher.map("/live/song/get/tempo", handle_tempo)
+    server = ThreadingOSCUDPServer(("127.0.0.1", 0), dispatcher)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    yield
-    server.shutdown()
-    server.server_close()
+    try:
+        yield server.server_address[1], set_reply_port
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def test_query_returns_the_reply_on_the_same_address(fake_live_server):
-    live = UdpLiveOSC(port=LIVE_PORT, reply_port=REPLY_PORT)
+    live_port, set_reply_port = fake_live_server
+    live = UdpLiveOSC(port=live_port, reply_port=0)
     try:
+        set_reply_port(live._server.server_address[1])
         assert live.query("/live/song/get/tempo") == (120.0,)
     finally:
         live.close()
 
 
 def test_query_without_live_raises_live_not_responding():
-    live = UdpLiveOSC(port=LIVE_PORT + 10, reply_port=REPLY_PORT + 10)
+    silent_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    live: UdpLiveOSC | None = None
     try:
+        silent_socket.bind(("127.0.0.1", 0))
+        live = UdpLiveOSC(port=silent_socket.getsockname()[1], reply_port=0)
         with pytest.raises(LiveNotResponding):
             live.query("/live/song/get/tempo", timeout=0.1)
     finally:
-        live.close()
+        if live is not None:
+            live.close()
+        silent_socket.close()
 
 
 def test_fake_records_messages_and_answers_queries():

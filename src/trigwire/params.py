@@ -1,4 +1,4 @@
-"""Typed access to the repository's Syntakt parameter and trigger CSV files."""
+"""Typed access to a device's parameter and trigger CSV files, named by its device profile (Syntakt by default)."""
 import csv
 import math
 import re
@@ -6,14 +6,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-DATA_DIR = Path(__file__).resolve().parent / "data" / "syntakt"
-PARAMETER_CSV = DATA_DIR / "syntakt.csv"
-TRIGGER_CSV = DATA_DIR / "syntakt.triggers.csv"
+from .devices import DeviceProfile, default_profile
 
 MIDI_SCALE_MAX = 127
 SEARCH_SYNONYMS = {"cutoff": "frequency", "volume": "level", "pitch": "tune"}
 FINE_STEPS_PER_UNIT = 128
-MACHINE_TYPE_PARAMETER = "Track: Machine Type"
 LABEL_PATTERN = re.compile(r"\s*(\d+)\s*:\s*(.*?)\s*$")
 
 ParameterQuery = str | int | tuple[int, int]
@@ -127,25 +124,23 @@ class Parameter:
         return self.machine is not None and _same_name(self.machine, machine)
 
 
-def _machine_names(rows: list[dict[str, str]]) -> set[str]:
-    machine_row = next((row for row in rows if row["parameter_name"] == MACHINE_TYPE_PARAMETER), None)
+def _machine_names(rows: list[dict[str, str]], machine_parameter: str | None) -> set[str]:
+    machine_row = next((row for row in rows if row["parameter_name"] == machine_parameter), None)
     if machine_row is None:
         return set()
     return set(_labels(machine_row.get("usage") or "").values())
 
 
-def _machine_of(name: str, machines: set[str]) -> str | None:
-    prefix, separator, _ = name.partition(":")
-    if separator and prefix in machines:
-        return prefix
-    return None
+def _machine_of(section: str, machines: set[str], profile: DeviceProfile) -> str | None:
+    machine = profile.contexts.machine_in_section(section)
+    return machine if machine in machines else None
 
 
-def _parameter_from_row(row: dict[str, str], machines: set[str]) -> Parameter:
-    name = row["parameter_name"]
+def _parameter_from_row(row: dict[str, str], machines: set[str], profile: DeviceProfile) -> Parameter:
+    section = (row.get("section") or "").strip() or "General"
     return Parameter(
-        section=row["section"],
-        name=name,
+        section=section,
+        name=row["parameter_name"],
         description=row.get("parameter_description") or "",
         cc=_optional_int(row.get("cc_msb")),
         nrpn_msb=_optional_int(row.get("nrpn_msb")),
@@ -154,7 +149,7 @@ def _parameter_from_row(row: dict[str, str], machines: set[str]) -> Parameter:
         max=_first_int(row, "nrpn_max_value", "cc_max_value"),
         default=_first_int(row, "nrpn_default_value", "cc_default_value"),
         value_labels=_labels(row.get("usage") or ""),
-        machine=_machine_of(name, machines),
+        machine=_machine_of(section, machines, profile),
     )
 
 
@@ -172,14 +167,17 @@ def _nrpn_pair(query: object) -> tuple[int, int] | None:
 
 
 class ParameterTable:
-    def __init__(self, parameters: list[Parameter]):
+    def __init__(self, parameters: list[Parameter], profile: DeviceProfile | None = None):
         self.parameters = tuple(parameters)
+        self.profile = profile or default_profile()
 
     @classmethod
-    def load(cls, path: str | Path | None = None) -> "ParameterTable":
-        rows = _read_rows(Path(path) if path else PARAMETER_CSV)
-        machines = _machine_names(rows)
-        return cls([_parameter_from_row(row, machines) for row in rows])
+    def load(cls, path: str | Path | None = None, *, profile: DeviceProfile | None = None) -> "ParameterTable":
+        """The profile's parameter table, or the table at path read with the profile's machine sections."""
+        profile = profile or default_profile()
+        rows = _read_rows(Path(path) if path else profile.parameter_table_path)
+        machines = _machine_names(rows, profile.machine_parameter)
+        return cls([_parameter_from_row(row, machines, profile) for row in rows], profile)
 
     def find(self, name: str) -> Parameter:
         matches = [p for p in self.parameters if _same_name(p.name, name)]
@@ -194,7 +192,8 @@ class ParameterTable:
         return [p for p in self.parameters if _same_name(p.section, section)]
 
     def machines(self) -> list[str]:
-        machine_type = next((p for p in self.parameters if p.name == MACHINE_TYPE_PARAMETER), None)
+        machine_parameter = self.profile.machine_parameter
+        machine_type = next((p for p in self.parameters if p.name == machine_parameter), None)
         if machine_type is None:
             return []
         return list(machine_type.value_labels.values())
@@ -283,9 +282,12 @@ class TriggerMap:
         self.triggers = tuple(triggers)
 
     @classmethod
-    def load(cls, path: str | Path | None = None) -> "TriggerMap":
-        rows = _read_rows(Path(path) if path else TRIGGER_CSV)
-        return cls([_trigger_from_row(row) for row in rows])
+    def load(cls, path: str | Path | None = None, *, profile: DeviceProfile | None = None) -> "TriggerMap":
+        """The profile's trigger table, or the table at path; empty for a device without one."""
+        table_path = Path(path) if path else (profile or default_profile()).trigger_table_path
+        if table_path is None:
+            return cls(())
+        return cls([_trigger_from_row(row) for row in _read_rows(table_path)])
 
     def find(self, name: str) -> Trigger:
         matches = [t for t in self.triggers if _same_name(t.name, name)]

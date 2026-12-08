@@ -1,6 +1,7 @@
 """Ableton Live operations shared by the CLI and the MCP server. Each one takes a `LiveOSC` and returns plain data.
 
-Track and slot indexes are 0-based, as in AbletonOSC. Syntakt tracks are 1-12.
+Track and slot indexes are 0-based, as in AbletonOSC. Device tracks are numbered as on the device (1-12 on the
+Syntakt); the device profile (the Syntakt by default) names the tracks and the Overbridge plugin.
 """
 from __future__ import annotations
 
@@ -20,8 +21,9 @@ from trigwire.ableton.clips import (
     write_clip,
 )
 from trigwire.ableton.osc import LIVE_HOST, LIVE_PORT, REPLY_PORT, LiveNotResponding, LiveOSC
-from trigwire.ableton.overbridge import SyntaktPlugin, SyntaktPluginNotFound, find_syntakt_plugin
+from trigwire.ableton.overbridge import OverbridgePlugin, PluginNotFound, device_track_name, find_plugin, plugin_name
 from trigwire.ableton.session import LiveSession
+from trigwire.devices import DeviceProfile, default_profile
 from trigwire.pattern import Hit, Pattern
 
 TRANSPORT_ACTIONS = ("start", "stop")
@@ -30,10 +32,6 @@ LIVE_SETUP_HINT = (
     "Check that Ableton Live is running, that AbletonOSC is selected as a Control Surface in Live's settings "
     f"(Link, Tempo & MIDI), and that UDP reaches it: by default host {LIVE_HOST}, port {LIVE_PORT} to Live and "
     f"port {REPLY_PORT} for its replies."
-)
-PLUGIN_MISSING_STEP = (
-    "put the Syntakt Overbridge plugin on a track by hand (AbletonOSC cannot insert devices), "
-    "then route the Syntakt tracks to it"
 )
 
 
@@ -46,12 +44,16 @@ def explain_when_live_is_silent() -> Iterator[None]:
         raise LiveNotResponding(f"{error}. {LIVE_SETUP_HINT}") from error
 
 
-def syntakt_track_name(syntakt_track: int) -> str:
-    return f"Syntakt T{syntakt_track}"
+def plugin_missing_step(profile: DeviceProfile) -> str:
+    return (
+        f"put the {profile.name} Overbridge plugin on a track by hand (AbletonOSC cannot insert devices), "
+        f"then route the {profile.name} tracks to it"
+    )
 
 
-def syntakt_routing_channel(syntakt_track: int) -> str:
-    return f"{syntakt_track}-Syntakt"
+def routing_channel(profile: DeviceProfile, device_track: int) -> str:
+    """The plugin's MIDI input channel for one device track, as Live lists it, such as "3-Syntakt"."""
+    return f"{device_track}-{plugin_name(profile)}"
 
 
 # Song
@@ -97,34 +99,36 @@ def _read_status(osc: LiveOSC) -> dict:
 
 
 def push_pattern(osc: LiveOSC, pattern_path: str | Path, slot: int = 0, seed: int | None = None,
-                 routing: bool = True) -> dict:
-    """Write a pattern into new MIDI tracks, one per Syntakt track with hits, each routed to the Overbridge plugin."""
+                 routing: bool = True, profile: DeviceProfile | None = None) -> dict:
+    """Write a pattern into new MIDI tracks, one per device track with hits, each routed to the Overbridge plugin."""
+    profile = profile or default_profile()
     _require_index("slot", slot)
-    pattern = Pattern.from_json(Path(pattern_path))
+    pattern = Pattern.from_json(Path(pattern_path), profile)
     clips = pattern_to_clips(pattern, seed=seed)
-    plugin = _plugin_or_none(osc) if routing and clips else None
+    plugin = _plugin_or_none(osc, profile) if routing and clips else None
     session = LiveSession(osc)
-    tracks = [_push_track(osc, session, pattern, slot, number, notes) for number, notes in clips.items()]
+    tracks = [_push_track(osc, session, pattern, slot, number, notes, profile) for number, notes in clips.items()]
     if routing:
-        tracks = [_route_track(session, plugin, track) for track in tracks]
+        tracks = [_route_track(session, plugin, track, profile) for track in tracks]
     return {
         "pattern": pattern.name,
         "slot": slot,
         "length_beats": pattern_length_beats(pattern),
         "tracks": tracks,
-        "manual_steps": _manual_routing_steps(plugin, tracks) if routing else [],
+        "manual_steps": _manual_routing_steps(plugin, tracks, profile) if routing else [],
     }
 
 
-def pull_clip(osc: LiveOSC, track: int, slot: int, syntakt_track: int) -> dict:
-    """The clip in a Live slot as pattern JSON data for one Syntakt track, ready for `Pattern.from_dict`."""
-    hits = clip_to_hits(read_clip(osc, track, slot), syntakt_track)
+def pull_clip(osc: LiveOSC, track: int, slot: int, syntakt_track: int, profile: DeviceProfile | None = None) -> dict:
+    """The clip in a Live slot as pattern JSON data for one device track, ready for `Pattern.from_dict`."""
+    profile = profile or default_profile()
+    hits = clip_to_hits(read_clip(osc, track, slot), syntakt_track, profile=profile)
     data = {
         "name": _clip_name(osc, track, slot),
         "length": _pulled_length(_clip_length_steps(osc, track, slot), hits),
         "hits": [_hit_data(hit) for hit in hits],
     }
-    Pattern.from_dict(data)
+    Pattern.from_dict(data, profile)
     return data
 
 
@@ -138,56 +142,56 @@ def stop_clip(osc: LiveOSC, track: int, slot: int) -> None:
     osc.send("/live/clip/stop", track, slot)
 
 
-def _push_track(osc: LiveOSC, session: LiveSession, pattern: Pattern, slot: int, syntakt_track: int,
-                notes: list[ClipNote]) -> dict:
-    name = syntakt_track_name(syntakt_track)
+def _push_track(osc: LiveOSC, session: LiveSession, pattern: Pattern, slot: int, device_track: int,
+                notes: list[ClipNote], profile: DeviceProfile) -> dict:
+    name = device_track_name(profile, device_track)
     track_index = session.create_midi_track(name)
     write_clip(osc, track_index, slot, notes, pattern_length_beats(pattern), name=pattern.name)
     return {
-        "syntakt_track": syntakt_track,
+        "syntakt_track": device_track,
         "track_index": track_index,
         "name": name,
         "clip": {"slot": slot, "name": pattern.name, "notes": len(notes)},
     }
 
 
-def _plugin_or_none(osc: LiveOSC) -> SyntaktPlugin | None:
+def _plugin_or_none(osc: LiveOSC, profile: DeviceProfile) -> OverbridgePlugin | None:
     try:
-        return find_syntakt_plugin(osc)
-    except SyntaktPluginNotFound:
+        return find_plugin(osc, profile)
+    except PluginNotFound:
         return None
 
 
-def _route_track(session: LiveSession, plugin: SyntaktPlugin | None, track: dict) -> dict:
+def _route_track(session: LiveSession, plugin: OverbridgePlugin | None, track: dict, profile: DeviceProfile) -> dict:
     routing_type = _plugin_routing_type(session, plugin, track["track_index"]) if plugin else None
     if routing_type is not None:
         session.set_output_routing_type(track["track_index"], routing_type)
-    channel = _syntakt_channel(session, track) if routing_type is not None else None
+    channel = _plugin_channel(session, track, profile) if routing_type is not None else None
     if channel is not None:
         session.set_output_routing_channel(track["track_index"], channel)
     return {**track, "output_routing_type": routing_type, "output_routing_channel": channel}
 
 
-def _plugin_routing_type(session: LiveSession, plugin: SyntaktPlugin, track_index: int) -> str | None:
+def _plugin_routing_type(session: LiveSession, plugin: OverbridgePlugin, track_index: int) -> str | None:
     """Live lists a track as a routing target by its name, or by its 1-based number and name such as "1-Syntakt"."""
     wanted = {plugin.track_name, f"{plugin.track_index + 1}-{plugin.track_name}"}
     return next((option for option in session.output_routing_types(track_index) if option in wanted), None)
 
 
-def _syntakt_channel(session: LiveSession, track: dict) -> str | None:
-    channel = syntakt_routing_channel(track["syntakt_track"])
+def _plugin_channel(session: LiveSession, track: dict, profile: DeviceProfile) -> str | None:
+    channel = routing_channel(profile, track["syntakt_track"])
     return channel if channel in session.output_routing_channels(track["track_index"]) else None
 
 
-def _manual_routing_steps(plugin: SyntaktPlugin | None, tracks: list[dict]) -> list[str]:
+def _manual_routing_steps(plugin: OverbridgePlugin | None, tracks: list[dict], profile: DeviceProfile) -> list[str]:
     if tracks and plugin is None:
-        return [PLUGIN_MISSING_STEP]
+        return [plugin_missing_step(profile)]
     steps = []
     for track in tracks:
         if track["output_routing_type"] is None:
             steps.append(f"set MIDI To of '{track['name']}' to the track '{plugin.track_name}'")
         if track["output_routing_channel"] is None:
-            channel = syntakt_routing_channel(track["syntakt_track"])
+            channel = routing_channel(profile, track["syntakt_track"])
             steps.append(f"set the MIDI To channel of '{track['name']}' to '{channel}'")
     return steps
 
@@ -225,26 +229,27 @@ def _hit_data(hit: Hit) -> dict:
 # Overbridge plugin
 
 
-def overbridge_parameters(osc: LiveOSC) -> dict:
-    plugin = find_syntakt_plugin(osc)
+def overbridge_parameters(osc: LiveOSC, profile: DeviceProfile | None = None) -> dict:
+    plugin = find_plugin(osc, profile)
     parameters = overbridge.list_parameters(osc, plugin.track_index, plugin.device_index)
     return {**asdict(plugin), "parameters": parameters}
 
 
-def get_overbridge_parameter(osc: LiveOSC, name: str) -> dict:
-    plugin = find_syntakt_plugin(osc)
+def get_overbridge_parameter(osc: LiveOSC, name: str, profile: DeviceProfile | None = None) -> dict:
+    plugin = find_plugin(osc, profile)
     value = overbridge.get_parameter(osc, plugin.track_index, plugin.device_index, name)
     return {"parameter": name, "value": value}
 
 
-def set_overbridge_parameter(osc: LiveOSC, name: str, value: float) -> dict:
-    plugin = find_syntakt_plugin(osc)
+def set_overbridge_parameter(osc: LiveOSC, name: str, value: float, profile: DeviceProfile | None = None) -> dict:
+    plugin = find_plugin(osc, profile)
     index = overbridge.set_parameter(osc, plugin.track_index, plugin.device_index, name, value)
     return {"parameter": name, "index": index, "value": float(value)}
 
 
-def create_stem_tracks(osc: LiveOSC) -> list[dict]:
-    return [{**asdict(report), "manual_steps": list(report.manual_steps)} for report in overbridge.stem_tracks(osc)]
+def create_stem_tracks(osc: LiveOSC, profile: DeviceProfile | None = None) -> list[dict]:
+    reports = overbridge.stem_tracks(osc, profile)
+    return [{**asdict(report), "manual_steps": list(report.manual_steps)} for report in reports]
 
 
 # Validation

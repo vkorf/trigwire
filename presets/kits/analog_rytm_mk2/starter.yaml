@@ -1,0 +1,150 @@
+# Starter analog drum kit for the Analog Rytm MKII. Raw 0-127 values (snapshot format).
+# Built from analog_rytm_mk2.csv and verified on the fake MIDI backend; not yet tested on hardware.
+machines:
+  1: BD Classic
+  2: SD Classic
+  3: UT Noise
+  4: CP Classic
+  5: BT Classic
+  6: SY Dual VCO
+  7: XT Classic
+  8: XT Classic
+  9: CH Classic
+  10: OH Classic
+  11: CY Ride
+  12: CB Classic
+tracks:
+  1:
+    Tune: 58
+    Sweep Depth: 48
+    Sweep Time: 60
+    Decay: 48
+    Hold: 32
+    Waveform: 1
+    Transient Tick: 20
+    Level: 110
+    'Sample: Level': 0
+    'Filter: Frequency': 110
+    'Filter: Resonance': 10
+    'Amp: Overdrive': 18
+    'Amp: Volume': 115
+    'Kit: Track Level': 110
+  2:
+    Tune: 68
+    Decay: 54
+    Snap Amount: 64
+    Noise Decay: 48
+    Noise Level: 82
+    Level: 105
+    'Filter: Frequency': 105
+    'Amp: Reverb Send': 24
+    'Kit: Track Level': 100
+  3:
+    LP Frequency: 96
+    LP Resonance: 24
+    HP Frequency: 58
+    Attack: 0
+    Decay: 34
+    Level: 96
+    'Amp: Delay Send': 20
+    'Kit: Track Level': 86
+  4:
+    Clap Rate: 82
+    Clap Number: 3
+    Clap Decay: 86
+    Noise Tone: 68
+    Noise Decay: 55
+    Noise Level: 92
+    Level: 110
+    'Amp: Reverb Send': 34
+    'Kit: Track Level': 94
+  5:
+    Tune: 76
+    Decay: 58
+    Snap: 1
+    Level: 100
+    'Kit: Track Level': 92
+  6:
+    Osc 1 Tune: 56
+    Osc 2 Detune: 68
+    Osc 1 Decay: 52
+    Osc 2 Decay: 48
+    Osc Config: 7
+    Balance: 64
+    Level: 100
+    'Filter: Frequency': 72
+    'Filter: Resonance': 28
+    'Filter: Env Depth': 84
+    'Amp: Delay Send': 28
+    'Kit: Track Level': 90
+  7:
+    Tune: 92
+    Decay: 64
+    Sweep Depth: 40
+    Sweep Time: 30
+    Level: 96
+    'Kit: Track Level': 84
+  8:
+    Tune: 108
+    Decay: 56
+    Sweep Depth: 36
+    Sweep Time: 28
+    Level: 96
+    'Kit: Track Level': 82
+  9:
+    Tune: 66
+    Decay: 28
+    Color: 72
+    Level: 100
+    'Filter: Type': 4
+    'Filter: Frequency': 42
+    'Amp: Pan': 56
+    'Kit: Track Level': 88
+  10:
+    Tune: 66
+    Decay: 64
+    Noise Color: 70
+    Level: 100
+    'Filter: Type': 4
+    'Filter: Frequency': 38
+    'Amp: Pan': 72
+    'Amp: Reverb Send': 18
+    'Kit: Track Level': 84
+  11:
+    Tune: 64
+    Cymbal Type: 0
+    Hit Decay: 60
+    Tail Decay: 72
+    Level: 96
+    'Amp: Reverb Send': 26
+    'Kit: Track Level': 78
+  12:
+    Tune: 68
+    Decay Time: 24
+    Detune: 54
+    Level: 100
+    'Sample: Level': 0
+    'Amp: Delay Send': 30
+    'Kit: Track Level': 80
+fx:
+  'Delay: Time': 24
+  'Delay: Pingpong': 1
+  'Delay: Feedback': 38
+  'Delay: Highpass Filter': 36
+  'Delay: Lowpass Filter': 92
+  'Delay: Mix Volume': 96
+  'Reverb: Predelay': 12
+  'Reverb: Decay Time': 48
+  'Reverb: Highpass Filter': 40
+  'Reverb: Lowpass Filter': 88
+  'Reverb: Mix Volume': 92
+  'Distortion: Amount': 18
+  'Distortion: Symmetry': 64
+  'Compressor: Threshold': 88
+  'Compressor: Attack Time': 2
+  'Compressor: Release Time': 3
+  'Compressor: Makeup Gain': 12
+  'Compressor: Ratio': 1
+  'Compressor: Sidechain EQ': 2
+  'Compressor: Dry/Wet Mix': 48
+  'Compressor: Output Volume': 96

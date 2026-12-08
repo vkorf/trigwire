@@ -1,13 +1,12 @@
-"""Syntakt connection and validated parameter transmission."""
+"""Elektron device connection and validated parameter transmission."""
 from . import messages
 from .config import DeviceConfig
+from .devices import DeviceProfile
 from .midi_io import MidiBackend, find_port
 from .params import Parameter, ParameterTable
 
-FX_TRACK = 13
 
-
-class SyntaktConnection:
+class ElektronConnection:
     def __init__(self, backend: MidiBackend, config: DeviceConfig | None = None, table: ParameterTable | None = None, *,
                  open_ports: bool = True, open_input: bool = True):
         """open_ports=False opens nothing (send then raises RuntimeError).
@@ -16,13 +15,17 @@ class SyntaktConnection:
         """
         self.backend = backend
         self.config = config or DeviceConfig()
-        self.table = table or ParameterTable.load()
+        self.table = table or ParameterTable.load(profile=self.config.profile)
         self.input = None
         self.output = None
         if open_ports:
             self._open_ports_or_close(open_input)
 
-    def __enter__(self) -> "SyntaktConnection":
+    @property
+    def profile(self) -> DeviceProfile:
+        return self.config.profile
+
+    def __enter__(self) -> "ElektronConnection":
         return self
 
     def __exit__(self, *exc_info) -> None:
@@ -63,19 +66,15 @@ class SyntaktConnection:
 
     def send_parameter(self, param: Parameter | str | int | tuple[int, int], value: int, track: int = 1, *,
                        machine: str | None = None) -> None:
-        """Send a raw value to a parameter on track 1-12, or 13 for the FX track."""
+        """Send a raw value to a parameter on one of the device's tracks (1-12, or 13 for FX, on the Syntakt)."""
         parameter = param if isinstance(param, Parameter) else self.table.resolve(param, machine=machine)
         _check_raw_value(parameter, value)
-        channel = self._channel_for(track)
+        channel = self.config.channel_for(track)
         for message in _parameter_messages(parameter, channel, value):
             self.send(message)
 
-    def _channel_for(self, track: int) -> int:
-        if type(track) is not int or not 1 <= track <= FX_TRACK:
-            raise ValueError("track must be 1-12 or 13 for FX")
-        if track == FX_TRACK:
-            return self.config.fx_channel
-        return self.config.track_channels[track - 1]
+
+SyntaktConnection = ElektronConnection
 
 
 def _close(port) -> None:

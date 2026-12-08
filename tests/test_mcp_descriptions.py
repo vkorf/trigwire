@@ -7,7 +7,7 @@ from trigwire.mcp_server import create_server
 from tests.fakes import FakeBackend
 
 READ_ONLY_TOOLS = [
-    "list_ports", "status", "find_params", "get_state", "listen",
+    "list_devices", "list_ports", "status", "find_params", "get_state", "listen",
     "snapshot_save", "sysex_receive", "identify",
 ]
 REQUIRED_UNITS = {
@@ -53,7 +53,7 @@ LIVE_DESCRIPTIONS = {name: text for name, text in ALL_DESCRIPTIONS.items() if na
 
 @pytest.mark.parametrize("name", sorted(DESCRIPTIONS))
 def test_description_names_the_device(name):
-    assert "Syntakt" in DESCRIPTIONS[name]
+    assert "Elektron device" in DESCRIPTIONS[name]
 
 
 @pytest.mark.parametrize("name", sorted(DESCRIPTIONS))

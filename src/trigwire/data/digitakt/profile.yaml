@@ -1,0 +1,45 @@
+# Digitakt profile built from the public MIDI table. Factory channel assignments are assumptions; verify on device.
+key: digitakt
+name: Digitakt
+port_match: Elektron Digitakt
+
+parameter_table: digitakt.csv
+
+# Assumed factory track channels: audio tracks 1-8, MIDI tracks 9-16.
+# The profile schema requires unique track channels, leaving no channel for Auto or program change.
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  - {number: 7, kind: audio, channel: 7}
+  - {number: 8, kind: audio, channel: 8}
+  - {number: 9, kind: midi, channel: 9}
+  - {number: 10, kind: midi, channel: 10}
+  - {number: 11, kind: midi, channel: 11}
+  - {number: 12, kind: midi, channel: 12}
+  - {number: 13, kind: midi, channel: 13}
+  - {number: 14, kind: midi, channel: 14}
+  - {number: 15, kind: midi, channel: 15}
+  - {number: 16, kind: midi, channel: 16}
+
+contexts:
+  track_kinds:
+    audio: ["Track parameters", "Trig parameters", "Source parameters", "Filter parameters", "Amp parameters", "LFO parameters"]
+    midi: []
+  # These shared effects have no separate FX track or addressable channel in the table.
+  global: ["FX parameters - delay", "FX parameters - reverb"]
+
+overbridge_plugin: Digitakt
+
+on_device_only:
+  - "SETTINGS menus, including MIDI CONFIG, are changed on the Digitakt only."
+  - "Step editing, sound selection and sample management are on-device only."
+  - "The public parameter table has no trigger-note map, so trigwire cannot trigger tracks by name."
+  - "The public table does not identify an Auto or program-change channel."
+  - "Parameter feedback depends on the Digitakt MIDI configuration and is unverified."
+
+hardware_status:
+  status: untested

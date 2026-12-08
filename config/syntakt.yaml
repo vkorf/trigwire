@@ -4,6 +4,10 @@
 # settings (SETTINGS > MIDI CONFIG on the device). Copy this file and change only the keys that differ on
 # your Syntakt: keys you leave out keep these defaults. Unknown keys are rejected.
 
+# Device profile to use: the key of a folder in src/trigwire/data/ with a profile.yaml (see docs/DEVICES.md and
+# `trigwire list_devices`). The port_match and channel defaults below come from that profile.
+device: syntakt
+
 # Part of the MIDI port name to match, ignoring case. The Syntakt shows up over USB as "Elektron Syntakt".
 # Change it when the Syntakt is reached through a MIDI interface with a different port name.
 port_match: Elektron Syntakt

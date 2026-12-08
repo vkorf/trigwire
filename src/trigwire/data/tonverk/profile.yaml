@@ -1,0 +1,76 @@
+# Partial Tonverk profile. The current profile format cannot scope Tonverk subtracks,
+# buses, sends, mix track, or the effect engine to the necessary track instances.
+key: tonverk
+name: Tonverk
+port_match: Elektron Tonverk
+parameter_table: tonverk.csv
+
+# The manual states that tracks 1-16 use their matching MIDI channel. Audio tracks are 1-8.
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  - {number: 7, kind: audio, channel: 7}
+  - {number: 8, kind: audio, channel: 8}
+
+contexts:
+  track_kinds:
+    audio: [Track, "Audio Track: Trig", "Audio Track: Source", "Audio Track: Filter", "Audio Track: Amp", "Audio Track: FX", "Audio Track: Mod"]
+  # These sections require track-instance and/or machine scoping that the current profile format cannot express.
+  global:
+    - "Machine: Single Player"
+    - "Machine: Multi Player"
+    - "Machine: Grainer"
+    - "Machine: Wavefinder"
+    - "Audio Track: Subtrack 1"
+    - "Audio Track: Subtrack 2"
+    - "Audio Track: Subtrack 3"
+    - "Audio Track: Subtrack 4"
+    - "Audio Track: Subtrack 5"
+    - "Audio Track: Subtrack 6"
+    - "Audio Track: Subtrack 7"
+    - "Audio Track: Subtrack 8"
+    - "Bus Track"
+    - "Bus Track: Trig"
+    - "Bus Track: FX"
+    - "Bus Track: Mod"
+    - "Send Track"
+    - "Send Track: Trig"
+    - "Send Track: FX"
+    - "Send Track: Mod"
+    - "Mix Track"
+    - "Mix Track: Trig"
+    - "Mix Track: Source"
+    - "Mix Track: Levels"
+    - "Mix Track: FX"
+    - "Mix Track: Mod"
+    - "FX: Chrono Pitch"
+    - "FX: Comb ± Filter"
+    - "FX: Compressor"
+    - "FX: Daisy Delay"
+    - "FX: Degrader"
+    - "FX: Dirtshaper"
+    - "FX: Filter Folder"
+    - "FX: Filterbank"
+    - "FX: Frequency Warper"
+    - "FX: Infinite Flanger"
+    - "FX: Low-pass Filter"
+    - "FX: Multimode Filter"
+    - "FX: Panoramic Chorus"
+    - "FX: Phase 98"
+    - "FX: Rumsklang Reverb"
+    - "FX: Saturator Delay"
+    - "FX: Steel Box Reverb"
+    - "FX: Supervoid Reverb"
+    - "FX: Warble"
+
+on_device_only:
+  - "MIDI CONFIG settings, including receive notes, receive CC/NRPN, channels, and program change reception, are changed on the Tonverk only."
+  - "Step editing, pattern and sound selection, and track routing are performed on the Tonverk."
+  - "Parameter feedback requires RECEIVE CC/NRPN to be enabled."
+
+hardware_status:
+  status: untested

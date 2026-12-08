@@ -1,0 +1,42 @@
+key: octatrack
+name: Octatrack MKII
+port_match: Elektron Octatrack
+parameter_table: octatrack.csv
+
+# Provisional channel assignments allow the profile loader and track contexts to
+# represent all 16 tracks. The device's separate factory auto channel cannot
+# be represented because the schema requires 17 unique MIDI channels.
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  - {number: 7, kind: audio, channel: 7}
+  - {number: 8, kind: audio, channel: 8}
+  - {number: 9, kind: midi, channel: 9}
+  - {number: 10, kind: midi, channel: 10}
+  - {number: 11, kind: midi, channel: 11}
+  - {number: 12, kind: midi, channel: 12}
+  - {number: 13, kind: midi, channel: 13}
+  - {number: 14, kind: midi, channel: 14}
+  - {number: 15, kind: midi, channel: 15}
+  - {number: 16, kind: midi, channel: 16}
+
+contexts:
+  track_kinds:
+    audio: [Track, Playback, Amp, LFO, FX, "FX Filter", "FX Equalizer", "FX DJ Equalizer", "FX Phaser", "FX Flanger", "FX Chorus", "FX Spatializer", "FX Comp Filter", "FX Compressor", "FX Lo-Fi", "FX Delay", "FX Plate Reverb", "FX Spring Reverb", "FX Dark Reverb"]
+    midi: [MIDI, "MIDI Note", "MIDI Arp", "MIDI CC"]
+  global: [Scene]
+
+# Octatrack has no Overbridge plugin. This profile omits auto_channel because
+# The profile loader requires it to differ from every track channel, an impossible condition
+# alongside sixteen uniquely assigned tracks in a 16-channel MIDI system.
+on_device_only:
+  - "Step editing and settings menus are operated on the Octatrack itself."
+  - "Overbridge is not available for the Octatrack."
+  - "Factory MIDI track channel assignments and the auto channel must be checked on the device."
+
+hardware_status:
+  status: untested

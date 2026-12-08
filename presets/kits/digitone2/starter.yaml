@@ -1,0 +1,14 @@
+# Minimal starter sound using the Digitone II FM Tone machine and documented table ranges.
+machines:
+  1: FM Tone
+tracks:
+  1:
+    "FM Tone 1: Algorithm": 0
+    "FM Tone 1: Ratio C": 4
+    "Filter: Frequency": 12000
+    "Amp: Attack Time": 8
+    "Amp: Release Time": 40
+    "Track level": 100
+fx:
+  "Delay: Feedback": 32
+  "Delay: Mix Volume": 80

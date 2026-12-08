@@ -1,0 +1,13 @@
+tracks:
+  1:
+    "Track: Track Mute": 100
+    Pitch: 64
+    Attack: 0
+    "FX1 Filter Base": 64
+  2:
+    "Track: Track Mute": 100
+    Rate: 64
+    "FX2 Delay Feedback": 32
+  9:
+    "MIDI Track 1 Mute": 0
+    "MIDI Track 1 Solo": 0

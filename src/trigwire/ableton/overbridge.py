@@ -1,7 +1,8 @@
-"""The Syntakt Overbridge plugin in Live: find it, read and write its parameters by name, and build stem tracks.
+"""A device's Overbridge plugin in Live: find it, read and write its parameters by name, and build stem tracks.
 
-AbletonOSC cannot insert devices, so the Overbridge plugin must already sit on a track (placed by hand or loaded from a
-template set). Track and device indexes are 0-based, as in AbletonOSC.
+The plugin name and the tracks come from the device profile (the Syntakt by default). AbletonOSC cannot insert
+devices, so the Overbridge plugin must already sit on a track (placed by hand or loaded from a template set). Track
+and device indexes are 0-based, as in AbletonOSC.
 """
 from __future__ import annotations
 
@@ -12,15 +13,15 @@ from dataclasses import dataclass
 from numbers import Real
 
 from trigwire.ableton.osc import LiveNotResponding, LiveOSC
+from trigwire.devices import DeviceProfile, default_profile
 
-PLUGIN_NAME_MARKER = "syntakt"
 CLOSE_NAME_LIMIT = 5
 CLOSE_NAME_CUTOFF = 0.5
 NEW_TRACK_AT_END = -1
 
 
-class SyntaktPluginNotFound(LookupError):
-    """Raised when no track in the Live set holds a device whose name contains "Syntakt"."""
+class PluginNotFound(LookupError):
+    """Raised when no track in the Live set holds a device whose name contains the profile's plugin name."""
 
 
 class ParameterNameError(ValueError):
@@ -28,11 +29,15 @@ class ParameterNameError(ValueError):
 
 
 @dataclass(frozen=True)
-class SyntaktPlugin:
+class OverbridgePlugin:
     track_index: int
     device_index: int
     track_name: str
     device_name: str
+
+
+SyntaktPlugin = OverbridgePlugin
+SyntaktPluginNotFound = PluginNotFound
 
 
 @dataclass(frozen=True)
@@ -51,28 +56,45 @@ class _Stem:
     channel_pattern: re.Pattern
 
 
-def _track_stem(number: int) -> _Stem:
-    return _Stem(f"Syntakt T{number}", f"Track {number}", re.compile(rf"\b(?:track|t)\s*{number}\b", re.IGNORECASE))
+def device_track_name(profile: DeviceProfile, number: int) -> str:
+    """The Live track name for one device track, such as "Syntakt T3"."""
+    return f"{profile.name} T{number}"
 
 
-STEMS: tuple[_Stem, ...] = (
-    _Stem("Syntakt Main", "Main", re.compile(r"\bmain\b", re.IGNORECASE)),
-    *(_track_stem(number) for number in range(1, 13)),
-)
+def _track_stem(profile: DeviceProfile, number: int) -> _Stem:
+    pattern = re.compile(rf"\b(?:track|t)\s*{number}\b", re.IGNORECASE)
+    return _Stem(device_track_name(profile, number), f"Track {number}", pattern)
 
 
-def find_syntakt_plugin(osc: LiveOSC) -> SyntaktPlugin:
+def stems(profile: DeviceProfile) -> tuple[_Stem, ...]:
+    """One stem for the main output and one per track that plays notes."""
+    main = _Stem(f"{profile.name} Main", "Main", re.compile(r"\bmain\b", re.IGNORECASE))
+    return (main, *(_track_stem(profile, number) for number in profile.note_tracks))
+
+
+def plugin_name(profile: DeviceProfile) -> str:
+    """The Overbridge plugin name of the device; PluginNotFound for a device without one."""
+    if profile.overbridge_plugin is None:
+        raise PluginNotFound(f"the {profile.name} has no Overbridge plugin")
+    return profile.overbridge_plugin
+
+
+def find_plugin(osc: LiveOSC, profile: DeviceProfile | None = None) -> OverbridgePlugin:
+    name = plugin_name(profile or default_profile())
     (num_tracks,) = osc.query("/live/song/get/num_tracks")
     for track_index in range(num_tracks):
         device_names = osc.query("/live/track/get/devices/name", track_index)[1:]
         for device_index, device_name in enumerate(device_names):
-            if PLUGIN_NAME_MARKER in str(device_name).lower():
+            if name.lower() in str(device_name).lower():
                 track_name = osc.query("/live/track/get/name", track_index)[1]
-                return SyntaktPlugin(track_index, device_index, track_name, device_name)
-    raise SyntaktPluginNotFound(
-        "no Syntakt Overbridge plugin found on any track. AbletonOSC cannot insert devices: put the Syntakt "
+                return OverbridgePlugin(track_index, device_index, track_name, device_name)
+    raise PluginNotFound(
+        f"no {name} Overbridge plugin found on any track. AbletonOSC cannot insert devices: put the {name} "
         "Overbridge plugin on a track by hand or load a template set that has it, then try again."
     )
+
+
+find_syntakt_plugin = find_plugin
 
 
 def list_parameters(osc: LiveOSC, track_index: int, device_index: int) -> list[str]:
@@ -110,14 +132,16 @@ def set_parameter(osc: LiveOSC, track_index: int, device_index: int, name: str, 
     return param_index
 
 
-def stem_tracks(osc: LiveOSC) -> list[StemTrackReport]:
+def stem_tracks(osc: LiveOSC, profile: DeviceProfile | None = None) -> list[StemTrackReport]:
     """Create one audio track per Overbridge output and route each to the plugin as far as AbletonOSC allows."""
-    plugin = find_syntakt_plugin(osc)
+    profile = profile or default_profile()
+    plugin = find_plugin(osc, profile)
     (first_new_index,) = osc.query("/live/song/get/num_tracks")
-    return [_create_stem_track(osc, first_new_index + offset, stem, plugin) for offset, stem in enumerate(STEMS)]
+    return [_create_stem_track(osc, first_new_index + offset, stem, plugin)
+            for offset, stem in enumerate(stems(profile))]
 
 
-def _create_stem_track(osc: LiveOSC, track_index: int, stem: _Stem, plugin: SyntaktPlugin) -> StemTrackReport:
+def _create_stem_track(osc: LiveOSC, track_index: int, stem: _Stem, plugin: OverbridgePlugin) -> StemTrackReport:
     osc.send("/live/song/create_audio_track", NEW_TRACK_AT_END)
     osc.send("/live/track/set/name", track_index, stem.track_name)
     input_type_set = _set_input_type(osc, track_index, plugin.track_name)
@@ -159,7 +183,7 @@ def _plugin_routing_type(types: list[str], plugin_track_name: str) -> str | None
     return next(iter(exact + containing), None)
 
 
-def _manual_steps(stem: _Stem, plugin: SyntaktPlugin, input_type_set: bool, input_channel_set: bool) -> tuple[str, ...]:
+def _manual_steps(stem: _Stem, plugin: OverbridgePlugin, input_type_set: bool, input_channel_set: bool) -> tuple[str, ...]:
     steps = []
     if not input_type_set:
         steps.append(f"set Audio From of '{stem.track_name}' to the track '{plugin.track_name}'")

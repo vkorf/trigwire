@@ -1,0 +1,49 @@
+# Model:Samples device profile. docs/DEVICES.md explains every field.
+
+key: model_samples
+name: Model:Samples
+# Assumed default: USB MIDI port name reported on macOS/Linux/Windows is typically
+# "Elektron Model:Samples" (some systems show "Model:Samples"; override port_match in config if needed).
+port_match: Elektron Model:Samples
+
+parameter_table: model_samples.csv
+trigger_table: model_samples.triggers.csv
+
+# Factory MIDI channels (CONFIG > MIDI > IN CHAN).
+# Tracks 1-6 default to channels 1-6.
+# Assumed default: FX IN is set to channel 7 (first free channel after tracks 1-6;
+# the manual documents FX IN for Delay/Reverb CCs 85-88 without a fixed numeric default in the CSV).
+tracks:
+  - {number: 1, kind: audio, channel: 1}
+  - {number: 2, kind: audio, channel: 2}
+  - {number: 3, kind: audio, channel: 3}
+  - {number: 4, kind: audio, channel: 4}
+  - {number: 5, kind: audio, channel: 5}
+  - {number: 6, kind: audio, channel: 6}
+  - {number: 7, kind: fx, channel: 7}
+# Assumed default: matches track 7 (FX IN = 7 on the hardware).
+fx_channel: 7
+# Assumed default: AUTO IN defaults to channel 10 on Model:Samples (used for trigger notes 0-5).
+auto_channel: 10
+# Assumed default: PCH IN defaults to AUTO (follows AUTO IN = channel 10; requires PCH IN enabled in MIDI > SYNC).
+program_change_channel: 10
+
+# No machine_parameter: Model:Samples is a sample player with no synth machine selector in model_samples.csv.
+# No overbridge_plugin: Model:Samples does not support Overbridge.
+# No Elektron RPC: identify automatically falls back to the MIDI Universal Identity Request.
+
+contexts:
+  track_kinds:
+    audio: [Track, Sample, Filter, Amp, Sequencer, Playback, LFO]
+    fx: [Effects]
+
+on_device_only:
+  - "CONFIG menus, including MIDI channel, port and sync settings, are changed on the Model:Samples only."
+  - "Direct step editing is on-device only; patterns are played over MIDI or recorded live."
+  - "Live recording needs REC + PLAY armed on the Model:Samples."
+  - "Loading, browsing and managing samples and projects is done on the Model:Samples or through Elektron Transfer."
+  - "Parameter feedback needs encoder MIDI output (ENCS) and CC output enabled on the Model:Samples."
+  - "The Model:Samples has no Overbridge plugin and does not support Elektron RPC (identify falls back to the Universal Identity Request)."
+
+hardware_status:
+  status: untested

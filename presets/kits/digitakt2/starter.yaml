@@ -1,0 +1,12 @@
+# Small starter kit using Digitakt II table parameter names and raw MIDI values.
+tracks:
+  1:
+    "Track: Level": 100
+    "Track: Mute": 0
+    "Source: Tune": 8192
+    "Amp: Volume": 100
+  2:
+    "Track: Level": 90
+    "Track: Mute": 0
+  9:
+    "CC Value 1": 64

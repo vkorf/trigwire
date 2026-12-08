@@ -10,7 +10,7 @@ from trigwire.mcp_server import MCPServer, create_server, main
 from tests.fakes import FakeBackend
 
 TOOLS = {
-    "list_ports", "status", "find_params", "set_param", "get_state", "listen",
+    "list_devices", "list_ports", "status", "find_params", "set_param", "get_state", "listen",
     "set_mute", "set_solo", "set_level", "set_machine", "select_pattern",
     "transport", "set_tempo", "trigger", "play_note", "play_pattern",
     "record_pattern", "snapshot_save", "snapshot_apply", "sysex_receive",

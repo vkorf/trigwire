@@ -1,13 +1,13 @@
 [project]
 name = "trigwire"
-version = "0.1.1"
-description = "Remote control for Elektron instruments (Syntakt, Digitakt, Digitone and more) over USB MIDI: Python library, CLI and MCP server, plus Ableton Live"
+version = "0.2.0"
+description = "Remote control for Elektron instruments over USB MIDI (Syntakt, Digitakt, Digitone, Analog Rytm, Analog Four, Model:Cycles, Model:Samples, Octatrack, Tonverk): Python library, CLI and MCP server, plus Ableton Live"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "trigwire contributors" }]
 requires-python = ">=3.12"
-keywords = ["elektron", "syntakt", "digitakt", "digitone", "analog-rytm", "octatrack", "midi", "mcp", "mcp-server", "ableton", "overbridge", "synthesizer", "drum-machine", "nrpn", "sysex"]
+keywords = ["elektron", "syntakt", "digitakt", "digitone", "analog-rytm", "octatrack", "tonverk", "analog-four", "model-cycles", "model-samples", "midi", "mcp", "mcp-server", "ableton", "overbridge", "synthesizer", "drum-machine", "nrpn", "sysex"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
