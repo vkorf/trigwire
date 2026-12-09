@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- README: Glama listing and badge in the MCP server section.
+- README: Glama listing and badge in the MCP server section, Glama score badge in the header row.
 
 ## 0.2.0 (2026-12-08)
 

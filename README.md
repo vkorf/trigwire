@@ -8,6 +8,7 @@
   <img alt="MCP" src="https://img.shields.io/badge/MCP-server-ff641c?style=flat-square&labelColor=050505">
   <img alt="devices" src="https://img.shields.io/badge/Elektron%20devices-11-dbdbda?style=flat-square&labelColor=050505">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-dbdbda?style=flat-square&labelColor=050505">
+  <a href="https://glama.ai/mcp/servers/vkorf/trigwire"><img alt="trigwire MCP server on Glama" src="https://glama.ai/mcp/servers/vkorf/trigwire/badges/score.svg"></a>
 </p>
 
 <p align="center"><b>Every knob of your Elektron box, from the computer.</b></p>
