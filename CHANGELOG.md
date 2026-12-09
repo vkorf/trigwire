@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: Glama listing and badge in the MCP server section.
+
 ## 0.2.0 (2026-12-08)
 
 - **Ten more Elektron devices**: Digitakt, Digitakt II, Digitone, Digitone II, Analog Rytm MKII, Analog Four MKII,

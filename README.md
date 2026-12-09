@@ -184,6 +184,13 @@ Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and 
 If the app cannot find `uvx`, put its full path in `command` (`which uvx` on macOS and Linux, `where uvx` on
 Windows).
 
+### Glama
+
+trigwire is listed on [Glama](https://glama.ai/mcp/servers/vkorf/trigwire). There you can browse its tools and quality
+score, and try the server online with the [MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![trigwire MCP server](https://glama.ai/mcp/servers/vkorf/trigwire/badges/card.svg)](https://glama.ai/mcp/servers/vkorf/trigwire)
+
 ### Other MCP clients
 
 Any client that launches stdio servers works. The command is `uv --directory /path/to/trigwire run
